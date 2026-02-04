@@ -275,11 +275,11 @@ tPatchGNN    svm        TSLA   0.0903     0.1223     0.2476     0.0088     0.147
 BEST PERFORMING MODELS (by metric):
 --------------------------------------------------
 CORR           : LSTM-finbert-NFLX              (0.2691)
-MAE            : LSTM-roberta-TSLA              (7.8204)
-MAPE           : LSTM-deberta-AAPL              (inf)
-MSLE           : TimesNet-rf-MSFT               (0.1243)
-RMSE           : LSTM-lr-NFLX                   (12.0031)
-RSE            : TimesNet-rf-MSFT               (5.4673)
+MAE            : tPatchGNN-deberta-NFLX         (0.0400)
+MAPE           : tPatchGNN-deberta-NFLX         (0.0549)
+MSLE           : tPatchGNN-deberta-NFLX         (0.0013)
+RMSE           : tPatchGNN-finbert-NFLX         (0.0643)
+RSE            : tPatchGNN-finbert-NFLX         (1.0047)
 
 OUTPUT TYPE: Factor_Price
 ================================================================================
@@ -410,11 +410,11 @@ tPatchGNN    svm        TSLA   0.1340     0.1934     1.9475     0.0218     0.223
 BEST PERFORMING MODELS (by metric):
 --------------------------------------------------
 CORR           : LSTM-finbert-NFLX              (0.2548)
-MAE            : TimesNet-rf-MSFT               (0.6159)
-MAPE           : TimesNet-finbert-TSLA          (2.8369)
-MSLE           : TimesNet-rf-MSFT               (0.1258)
-RMSE           : TimesNet-rf-MSFT               (0.6382)
-RSE            : TimesNet-rf-MSFT               (8.4047)
+MAE            : LSTM-roberta-NFLX              (0.0155)
+MAPE           : LSTM-roberta-NFLX              (0.0150)
+MSLE           : LSTM-roberta-NFLX              (0.0002)
+RMSE           : LSTM-roberta-NFLX              (0.0275)
+RSE            : tPatchGNN-deberta-NFLX         (1.0035)
 
 OUTPUT TYPE: Float_Price
 ================================================================================
@@ -545,8 +545,8 @@ tPatchGNN    svm        TSLA   0.4979     0.0967     0.2171     0.0077     0.115
 BEST PERFORMING MODELS (by metric):
 --------------------------------------------------
 CORR           : LSTM-finbert-MSFT              (0.9599)
-MAE            : LSTM-deberta-NFLX              (29.2859)
-MAPE           : PatchTST-roberta-AAPL          (0.6875)
-MSLE           : PatchTST-roberta-AAPL          (0.1445)
-RMSE           : LSTM-deberta-NFLX              (33.4001)
-RSE            : PatchTST-roberta-AAPL          (7.1920)
+MAE            : TimesNet-svm-TSLA              (0.0872)
+MAPE           : LSTM-roberta-AAPL              (0.0255)
+MSLE           : LSTM-roberta-AAPL              (0.0010)
+RMSE           : TimesNet-svm-TSLA              (0.1057)
+RSE            : LSTM-lr-NFLX                   (0.4793)

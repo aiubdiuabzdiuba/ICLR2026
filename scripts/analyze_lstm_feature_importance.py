@@ -18,6 +18,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from pathlib import Path
 from collections import defaultdict
+from scipy import stats
 import warnings
 warnings.filterwarnings('ignore')
 
@@ -25,7 +26,7 @@ warnings.filterwarnings('ignore')
 TICKERS = ['AAPL', 'AMZN', 'MSFT', 'NFLX', 'TSLA']
 SENTIMENT_MODELS = ['deberta', 'finbert', 'lr', 'rf', 'roberta', 'svm']
 OUTPUT_TYPES = ['Binary_Price', 'Delta_Price', 'Factor_Price', 'Float_Price']
-LSTM_VARIANTS = ['LSTM', 'LSTM_wo_count', 'LSTM_wo_count_sum', 'LSTM_wo_sum','LSTM_wo_majority']
+LSTM_VARIANTS = ['LSTM', 'LSTM_wo_count', 'LSTM_wo_count_sum', 'LSTM_wo_sum', 'LSTM_wo_majority', 'LSTM_price']
 BASE_DIR = 'reports/output'
 
 def parse_metrics_from_file(file_path):
@@ -571,9 +572,12 @@ def create_comparison_visualizations(variant_means):
         
         plt.tight_layout()
         save_path = os.path.join(viz_dir, f"heatmap_{output_type}_comparison.png")
-        plt.savefig(save_path, dpi=300, bbox_inches='tight')
+        try:
+            plt.savefig(save_path, dpi=150, bbox_inches='tight')
+            print(f"Heatmap saved: {save_path}")
+        except OSError as e:
+            print(f"Warning: Could not save {save_path}: {e}")
         plt.close()
-        print(f"Heatmap saved: {save_path}")
     
     # 2. Overall performance summary - Individual metrics
     for output_type in OUTPUT_TYPES:
@@ -654,9 +658,12 @@ def create_comparison_visualizations(variant_means):
         plt.suptitle(f'{output_type} - Performance by Metric and Variant', fontsize=16, fontweight='bold')
         plt.tight_layout()
         summary_path = os.path.join(viz_dir, f"performance_by_metric_{output_type}.png")
-        plt.savefig(summary_path, dpi=300, bbox_inches='tight')
+        try:
+            plt.savefig(summary_path, dpi=150, bbox_inches='tight')
+            print(f"Performance by metric plot saved: {summary_path}")
+        except OSError as e:
+            print(f"Warning: Could not save {summary_path}: {e}")
         plt.close()
-        print(f"Performance by metric plot saved: {summary_path}")
     
     # 3. Create comprehensive comparison plots
     create_comprehensive_comparison_plots(variant_means, viz_dir)
@@ -720,9 +727,12 @@ def create_comprehensive_comparison_plots(variant_means, viz_dir):
     
     plt.tight_layout()
     save_path = os.path.join(viz_dir, "comprehensive_comparison_barplot.png")
-    plt.savefig(save_path, dpi=300, bbox_inches='tight')
+    try:
+        plt.savefig(save_path, dpi=150, bbox_inches='tight')
+        print(f"Comprehensive comparison plot saved: {save_path}")
+    except OSError as e:
+        print(f"Warning: Could not save {save_path}: {e}")
     plt.close()
-    print(f"Comprehensive comparison plot saved: {save_path}")
     
 
 def create_feature_importance_plots(variant_means, viz_dir):
@@ -801,9 +811,166 @@ def create_feature_importance_plots(variant_means, viz_dir):
     
     plt.tight_layout()
     save_path = os.path.join(viz_dir, "feature_count_vs_performance.png")
-    plt.savefig(save_path, dpi=300, bbox_inches='tight')
+    try:
+        plt.savefig(save_path, dpi=150, bbox_inches='tight')
+        print(f"Feature importance plot saved: {save_path}")
+    except OSError as e:
+        print(f"Warning: Could not save {save_path}: {e}")
     plt.close()
-    print(f"Feature importance plot saved: {save_path}")
+
+COMPARISON_PAIRS = [
+    ("LSTM", "LSTM_wo_count_sum"),
+    ("LSTM", "LSTM_wo_count"),
+    ("LSTM", "LSTM_wo_sum"),
+    ("LSTM", "LSTM_wo_majority"),
+    ("LSTM", "LSTM_price"),
+    ("LSTM_wo_count_sum", "LSTM_price"),
+]
+
+
+def vargha_delaney_a12(x, y):
+    """Compute Vargha-Delaney A12 effect size."""
+    m, n = len(x), len(y)
+    if m == 0 or n == 0:
+        return 0.5
+    total = 0.0
+    for xi in x:
+        for yj in y:
+            if xi > yj:
+                total += 1.0
+            elif xi == yj:
+                total += 0.5
+    return total / (m * n)
+
+
+def run_statistical_tests(all_results):
+    """Run Wilcoxon/Mann-Whitney tests comparing LSTM variant pairs."""
+    stat_results = []
+
+    for variant_a, variant_b in COMPARISON_PAIRS:
+        if variant_a not in all_results or variant_b not in all_results:
+            continue
+
+        for sentiment_model in SENTIMENT_MODELS:
+            for output_type in OUTPUT_TYPES:
+                # Collect paired arrays: iterate seeds × tickers in same order
+                values_a = {}  # metric -> list
+                values_b = {}
+
+                for seed_key in sorted(all_results[variant_a].keys()):
+                    for ticker in TICKERS:
+                        for var, store in [(variant_a, values_a), (variant_b, values_b)]:
+                            data = all_results[var]
+                            if (seed_key in data
+                                    and sentiment_model in data[seed_key]
+                                    and output_type in data[seed_key][sentiment_model]
+                                    and ticker in data[seed_key][sentiment_model][output_type]):
+                                metrics = data[seed_key][sentiment_model][output_type][ticker]['metrics']
+                                for m, v in metrics.items():
+                                    if v is not None and not (isinstance(v, float) and np.isnan(v)):
+                                        store.setdefault(m, []).append(v)
+
+                # Run tests for each metric where both have values
+                all_metrics = set(values_a.keys()) & set(values_b.keys())
+                for metric in sorted(all_metrics):
+                    arr_a = np.array(values_a[metric])
+                    arr_b = np.array(values_b[metric])
+
+                    if len(arr_a) < 5 or len(arr_b) < 5:
+                        continue
+
+                    # Try paired Wilcoxon if same length
+                    if len(arr_a) == len(arr_b):
+                        diff = arr_a - arr_b
+                        if np.all(diff == 0):
+                            p_value = 1.0
+                        else:
+                            try:
+                                _, p_value = stats.wilcoxon(arr_a, arr_b)
+                            except ValueError:
+                                _, p_value = stats.mannwhitneyu(
+                                    arr_a, arr_b, alternative='two-sided'
+                                )
+                        test_name = "Wilcoxon"
+                    else:
+                        _, p_value = stats.mannwhitneyu(
+                            arr_a, arr_b, alternative='two-sided'
+                        )
+                        test_name = "Mann-Whitney"
+
+                    a12 = vargha_delaney_a12(arr_a, arr_b)
+
+                    if p_value < 0.001:
+                        sig = "***"
+                    elif p_value < 0.01:
+                        sig = "**"
+                    elif p_value < 0.05:
+                        sig = "*"
+                    else:
+                        sig = "ns"
+
+                    stat_results.append({
+                        'variant_a': variant_a,
+                        'variant_b': variant_b,
+                        'sentiment': sentiment_model,
+                        'output_type': output_type,
+                        'metric': metric,
+                        'n_a': len(arr_a),
+                        'n_b': len(arr_b),
+                        'mean_a': np.mean(arr_a),
+                        'mean_b': np.mean(arr_b),
+                        'test': test_name,
+                        'p_value': p_value,
+                        'a12': a12,
+                        'significance': sig,
+                    })
+
+    return stat_results
+
+
+def format_statistical_tests_report(stat_results):
+    """Format statistical test results as a text report section."""
+    lines = []
+    lines.append("")
+    lines.append("=" * 120)
+    lines.append("STATISTICAL SIGNIFICANCE TESTS")
+    lines.append("=" * 120)
+    lines.append("")
+    lines.append("Test: Wilcoxon signed-rank (paired) / Mann-Whitney U (unpaired fallback)")
+    lines.append("Effect size: Vargha-Delaney A12 (>0.5 means variant_a tends higher)")
+    lines.append("Significance: *** p<0.001, ** p<0.01, * p<0.05, ns not significant")
+    lines.append("")
+
+    header = (
+        f"{'Variant_A':<20} {'Variant_B':<20} {'Sentiment':<10} "
+        f"{'Output':<15} {'Metric':<12} {'Mean_A':>8} {'Mean_B':>8} "
+        f"{'N':>4} {'Test':<12} {'p-value':>10} {'A12':>6} {'Sig':>4}"
+    )
+    lines.append(header)
+    lines.append("-" * len(header))
+
+    for r in stat_results:
+        row = (
+            f"{r['variant_a']:<20} {r['variant_b']:<20} {r['sentiment']:<10} "
+            f"{r['output_type']:<15} {r['metric']:<12} {r['mean_a']:>8.4f} {r['mean_b']:>8.4f} "
+            f"{r['n_a']:>4} {r['test']:<12} {r['p_value']:>10.6f} {r['a12']:>6.3f} {r['significance']:>4}"
+        )
+        lines.append(row)
+
+    lines.append("")
+
+    # Summary: count significant results per pair
+    lines.append("SIGNIFICANCE SUMMARY BY VARIANT PAIR:")
+    lines.append("-" * 60)
+    for va, vb in COMPARISON_PAIRS:
+        pair_results = [r for r in stat_results if r['variant_a'] == va and r['variant_b'] == vb]
+        total = len(pair_results)
+        sig = sum(1 for r in pair_results if r['significance'] != 'ns')
+        lines.append(f"  {va} vs {vb}: {sig}/{total} significant comparisons")
+
+    lines.append("")
+    return "\n".join(lines)
+
 
 def main():
     """
@@ -829,11 +996,17 @@ def main():
     print("Generating comparison report...")
     report = generate_comparison_report(variant_means)
     
+    # Run statistical tests
+    print("Running statistical significance tests...")
+    stat_results = run_statistical_tests(all_results)
+    stat_report = format_statistical_tests_report(stat_results)
+
     # Save report
     report_file = "reports/output/lstm_feature_importance_analysis.txt"
     with open(report_file, 'w', encoding='utf-8') as f:
         f.write(report)
-    
+        f.write(stat_report)
+
     print(f"Report saved to: {report_file}")
     
     # Create visualizations

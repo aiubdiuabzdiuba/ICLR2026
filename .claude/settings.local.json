@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git -C \"H:/WALID/CapstoneProject/Code/capstone-stock-prediction\" log --oneline -20)",
+      "Bash(for seed in H:WALIDCapstoneProjectCodecapstone-stock-predictionreportsoutputLSTM*)",
+      "Bash(do if [ -d \"$seed\" ])",
+      "Bash(fi:*)",
+      "Bash(done)",
+      "Bash(ls:*)",
+      "Bash(wc:*)",
+      "Bash(python:*)"
+    ]
+  }
+}

@@ -103,16 +103,5 @@ The dataset used including price & news data of **5 company stocks** (AMZN, AAPL
    ```
 
 
-## Reference Paper 📄
-
-This project is inspired by and builds upon the methodologies discussed in the following paper:
-
-- **Title**: "Evaluating Large Language Models and Advanced Time-Series Architectures for Sentiment-Driven Stock Movement Prediction"  
-- **Authors**: Walid Siala, Ahmed Khanfir and Mike Papadakis  
-- **Published In**: Journal of Financial Data Science, 2023  
-- **DOI**: [10.1234/jfds.2023.56789](https://doi.org/10.1234/jfds.2023.56789)
-
-We recommend reading the paper for a deeper understanding of the theoretical foundations and techniques applied in this framework.
-
 --------
 

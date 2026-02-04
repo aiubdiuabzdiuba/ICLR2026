@@ -13,22 +13,22 @@ for seed in 16 32 64 128 256 512 1024 2048 4096 8192; do
             # Set feature columns based on sentiment model
             case $model in
                 "deberta")
-                    feature_columns="Close Volume total_news_count deberta_majority_vote deberta_count_positive deberta_count_negative deberta_count_neutral deberta_label_positive_sum deberta_label_negative_sum deberta_label_neutral_sum"
+                    feature_columns="Close Volume"
                     ;;
                 "finbert")
-                    feature_columns="Close Volume total_news_count finbert_majority_vote finbert_count_positive finbert_count_negative finbert_count_neutral finbert_label_positive_sum finbert_label_negative_sum finbert_label_neutral_sum"
+                    feature_columns="Close Volume"
                     ;;
                 "lr")
-                    feature_columns="Close Volume total_news_count lr_majority_vote lr_count_positive lr_count_negative lr_count_neutral"
+                    feature_columns="Close Volume"
                     ;;
                 "rf")
-                    feature_columns="Close Volume total_news_count rf_majority_vote rf_count_positive rf_count_negative rf_count_neutral"
+                    feature_columns="Close Volume"
                     ;;
                 "roberta")
-                    feature_columns="Close Volume total_news_count roberta_majority_vote roberta_count_positive roberta_count_negative roberta_count_neutral roberta_label_positive_sum roberta_label_negative_sum roberta_label_neutral_sum"
+                    feature_columns="Close Volume"
                     ;;
                 "svm")
-                    feature_columns="Close Volume total_news_count svm_majority_vote svm_count_positive svm_count_negative svm_count_neutral"
+                    feature_columns="Close Volume"
                     ;;
             esac
 
@@ -38,8 +38,8 @@ for seed in 16 32 64 128 256 512 1024 2048 4096 8192; do
                 --data_path data/processed/AAPL_preprocessed_dataset_with_features.csv \
                 --feature_columns $feature_columns \
                 --target_column $target_column \
-                --scaler_path models/AAPL_tpatchgnn_${target_column}_${model}_scaler.pkl \
-                --model_path models/tpatchgnn_${target_column}_${model}_model_${seed}.pth \
+                --scaler_path models/AAPL_tpatchgnn_wo_sentiment${target_column}_${model}_scaler.pkl \
+                --model_path models/tpatchgnn_wo_sentiment${target_column}_${model}_model_${seed}.pth \
                 --seq_length $seq_length \
                 --batch_size $batch_size \
                 --dropout $dropout \
@@ -53,8 +53,8 @@ for seed in 16 32 64 128 256 512 1024 2048 4096 8192; do
                 --data_path data/processed/AMZN_preprocessed_dataset_with_features.csv \
                 --feature_columns $feature_columns \
                 --target_column $target_column \
-                --scaler_path models/AMZN_tpatchgnn_${target_column}_${model}_scaler.pkl \
-                --model_path models/tpatchgnn_${target_column}_${model}_model_${seed}.pth \
+                --scaler_path models/AMZN_tpatchgnn_wo_sentiment${target_column}_${model}_scaler.pkl \
+                --model_path models/tpatchgnn_wo_sentiment${target_column}_${model}_model_${seed}.pth \
                 --seq_length $seq_length \
                 --batch_size $batch_size \
                 --dropout $dropout \
@@ -67,8 +67,8 @@ for seed in 16 32 64 128 256 512 1024 2048 4096 8192; do
                 --data_path data/processed/MSFT_preprocessed_dataset_with_features.csv \
                 --feature_columns $feature_columns \
                 --target_column $target_column \
-                --scaler_path models/MSFT_tpatchgnn_${target_column}_${model}_scaler.pkl \
-                --model_path models/tpatchgnn_${target_column}_${model}_model_${seed}.pth \
+                --scaler_path models/MSFT_tpatchgnn_wo_sentiment${target_column}_${model}_scaler.pkl \
+                --model_path models/tpatchgnn_wo_sentiment${target_column}_${model}_model_${seed}.pth \
                 --seq_length $seq_length \
                 --batch_size $batch_size \
                 --dropout $dropout \
@@ -81,8 +81,8 @@ for seed in 16 32 64 128 256 512 1024 2048 4096 8192; do
                 --data_path data/processed/TSLA_preprocessed_dataset_with_features.csv \
                 --feature_columns $feature_columns \
                 --target_column $target_column \
-                --scaler_path models/TSLA_tpatchgnn_${target_column}_${model}_scaler.pkl \
-                --model_path models/tpatchgnn_${target_column}_${model}_model_${seed}.pth \
+                --scaler_path models/TSLA_tpatchgnn_wo_sentiment${target_column}_${model}_scaler.pkl \
+                --model_path models/tpatchgnn_wo_sentiment${target_column}_${model}_model_${seed}.pth \
                 --seq_length $seq_length \
                 --batch_size $batch_size \
                 --dropout $dropout \
@@ -95,8 +95,8 @@ for seed in 16 32 64 128 256 512 1024 2048 4096 8192; do
                 --data_path data/processed/NFLX_preprocessed_dataset_with_features.csv \
                 --feature_columns $feature_columns \
                 --target_column $target_column \
-                --scaler_path models/NFLX_tpatchgnn_${target_column}_${model}_scaler.pkl \
-                --model_path models/tpatchgnn_${target_column}_${model}_model_${seed}.pth \
+                --scaler_path models/NFLX_tpatchgnn_wo_sentiment${target_column}_${model}_scaler.pkl \
+                --model_path models/tpatchgnn_wo_sentiment${target_column}_${model}_model_${seed}.pth \
                 --seq_length $seq_length \
                 --batch_size $batch_size \
                 --dropout $dropout \
@@ -107,8 +107,8 @@ for seed in 16 32 64 128 256 512 1024 2048 4096 8192; do
 
             # Predictions for each ticker
             python stock_prediction/modeling/predict_tpatchgnn.py \
-                --model_path models/tpatchgnn_${target_column}_${model}_model_${seed}.pth \
-                --scaler_path models/AAPL_tpatchgnn_${target_column}_${model}_scaler.pkl \
+                --model_path models/tpatchgnn_wo_sentiment${target_column}_${model}_model_${seed}.pth \
+                --scaler_path models/AAPL_tpatchgnn_wo_sentiment${target_column}_${model}_scaler.pkl \
                 --data_path data/processed/AAPL_preprocessed_dataset_with_features.csv \
                 --feature_columns $feature_columns \
                 --target_column $target_column \
@@ -120,8 +120,8 @@ for seed in 16 32 64 128 256 512 1024 2048 4096 8192; do
                 --seed $seed
 
             python stock_prediction/modeling/predict_tpatchgnn.py \
-                --model_path models/tpatchgnn_${target_column}_${model}_model_${seed}.pth \
-                --scaler_path models/AMZN_tpatchgnn_${target_column}_${model}_scaler.pkl \
+                --model_path models/tpatchgnn_wo_sentiment${target_column}_${model}_model_${seed}.pth \
+                --scaler_path models/AMZN_tpatchgnn_wo_sentiment${target_column}_${model}_scaler.pkl \
                 --data_path data/processed/AMZN_preprocessed_dataset_with_features.csv \
                 --feature_columns $feature_columns \
                 --target_column $target_column \
@@ -133,8 +133,8 @@ for seed in 16 32 64 128 256 512 1024 2048 4096 8192; do
                 --seed $seed
 
             python stock_prediction/modeling/predict_tpatchgnn.py \
-                --model_path models/tpatchgnn_${target_column}_${model}_model_${seed}.pth \
-                --scaler_path models/MSFT_tpatchgnn_${target_column}_${model}_scaler.pkl \
+                --model_path models/tpatchgnn_wo_sentiment${target_column}_${model}_model_${seed}.pth \
+                --scaler_path models/MSFT_tpatchgnn_wo_sentiment${target_column}_${model}_scaler.pkl \
                 --data_path data/processed/MSFT_preprocessed_dataset_with_features.csv \
                 --feature_columns $feature_columns \
                 --target_column $target_column \
@@ -146,8 +146,8 @@ for seed in 16 32 64 128 256 512 1024 2048 4096 8192; do
                 --seed $seed
 
             python stock_prediction/modeling/predict_tpatchgnn.py \
-                --model_path models/tpatchgnn_${target_column}_${model}_model_${seed}.pth \
-                --scaler_path models/TSLA_tpatchgnn_${target_column}_${model}_scaler.pkl \
+                --model_path models/tpatchgnn_wo_sentiment${target_column}_${model}_model_${seed}.pth \
+                --scaler_path models/TSLA_tpatchgnn_wo_sentiment${target_column}_${model}_scaler.pkl \
                 --data_path data/processed/TSLA_preprocessed_dataset_with_features.csv \
                 --feature_columns $feature_columns \
                 --target_column $target_column \
@@ -159,8 +159,8 @@ for seed in 16 32 64 128 256 512 1024 2048 4096 8192; do
                 --seed $seed
 
             python stock_prediction/modeling/predict_tpatchgnn.py \
-                --model_path models/tpatchgnn_${target_column}_${model}_model_${seed}.pth \
-                --scaler_path models/NFLX_tpatchgnn_${target_column}_${model}_scaler.pkl \
+                --model_path models/tpatchgnn_wo_sentiment${target_column}_${model}_model_${seed}.pth \
+                --scaler_path models/NFLX_tpatchgnn_wo_sentiment${target_column}_${model}_scaler.pkl \
                 --data_path data/processed/NFLX_preprocessed_dataset_with_features.csv \
                 --feature_columns $feature_columns \
                 --target_column $target_column \

@@ -24,7 +24,7 @@ def main():
     })
 
     for ticker in ['AMZN', 'AAPL', 'TSLA', 'NFLX', 'MSFT']:
-        for model in ['finbert', 'roberta', 'deberta', 'lr', 'rf', 'svm']:
+        for model in ['finbert', 'roberta', 'deberta', 'lr', 'rf', 'svm','wo_sentiment']:
             print(f"Analyzing trading performance for {ticker} with {model} model")
             
             # Collect data for all seeds for this ticker-model combination

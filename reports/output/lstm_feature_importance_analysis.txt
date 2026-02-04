@@ -6,6 +6,7 @@ This analysis compares three LSTM variants:
 - LSTM: Full feature set including count features
 - LSTM_wo_count: Without count features (svm_count_*)
 - LSTM_wo_count_sum: Full feature set (same as LSTM)
+- LSTM_wo_sum: Full feature set (same as LSTM)
 
 FEATURE SET COMPARISON
 ----------------------------------------
@@ -18,6 +19,15 @@ LSTM_wo_count:
 
 LSTM_wo_count_sum:
   Features (3): ['Close', 'Volume', 'deberta_majority_vote']
+
+LSTM_wo_sum:
+  Features (6): ['Close', 'Volume', 'deberta_majority_vote', 'deberta_count_positive', 'deberta_count_negative', 'deberta_count_neutral']
+
+LSTM_wo_majority:
+  Features (8): ['Close', 'Volume', 'deberta_count_positive', 'deberta_count_negative', 'deberta_count_neutral', 'deberta_label_positive_sum', 'deberta_label_negative_sum', 'deberta_label_neutral_sum']
+
+LSTM_price:
+  Features (2): ['Close', 'Volume']
 
 PERFORMANCE COMPARISON - Binary_Price
 ============================================================
@@ -42,14 +52,32 @@ LSTM_wo_count_sum lr         0.5198     0.5594     0.5275     0.5735     0.5594
 LSTM_wo_count_sum rf         0.5290     0.5606     0.5208     0.5939     0.5606    
 LSTM_wo_count_sum roberta    0.5265     0.5496     0.5133     0.5924     0.5496    
 LSTM_wo_count_sum svm        0.5547     0.5714     0.5486     0.6075     0.5714    
+LSTM_wo_sum     deberta    0.5585     0.5823     0.5526     0.6096     0.5823    
+LSTM_wo_sum     finbert    0.5287     0.5635     0.5363     0.5836     0.5635    
+LSTM_wo_sum     lr         0.5392     0.5645     0.5378     0.5849     0.5645    
+LSTM_wo_sum     rf         0.5525     0.5737     0.5488     0.6036     0.5737    
+LSTM_wo_sum     roberta    0.5428     0.5662     0.5298     0.6078     0.5662    
+LSTM_wo_sum     svm        0.5590     0.5686     0.5414     0.6127     0.5686    
+LSTM_wo_majority deberta    0.5403     0.5714     0.5456     0.5999     0.5714    
+LSTM_wo_majority finbert    0.5362     0.5703     0.5441     0.5917     0.5703    
+LSTM_wo_majority lr         0.5590     0.5814     0.5573     0.5982     0.5814    
+LSTM_wo_majority rf         0.5432     0.5757     0.5494     0.5993     0.5757    
+LSTM_wo_majority roberta    0.5432     0.5684     0.5450     0.5931     0.5684    
+LSTM_wo_majority svm        0.5617     0.5808     0.5556     0.6054     0.5808    
+LSTM_price      deberta    0.5453     0.5694     0.5414     0.6009     0.5694    
+LSTM_price      finbert    0.5453     0.5694     0.5414     0.6009     0.5694    
+LSTM_price      lr         0.5453     0.5694     0.5414     0.6009     0.5694    
+LSTM_price      rf         0.5453     0.5694     0.5414     0.6009     0.5694    
+LSTM_price      roberta    0.5453     0.5694     0.5414     0.6009     0.5694    
+LSTM_price      svm        0.5453     0.5694     0.5414     0.6009     0.5694    
 
 BEST PERFORMING VARIANT BY METRIC:
 ----------------------------------------
 AUC            : LSTM (roberta) = 0.5642
-Accuracy       : LSTM (roberta) = 0.5822
+Accuracy       : LSTM_wo_sum (deberta) = 0.5823
 F1-Score       : LSTM (finbert) = 0.5642
 Precision      : LSTM (deberta) = 0.6165
-Recall         : LSTM (roberta) = 0.5822
+Recall         : LSTM_wo_sum (deberta) = 0.5823
 
 PERFORMANCE COMPARISON - Delta_Price
 ============================================================
@@ -74,6 +102,24 @@ LSTM_wo_count_sum lr         0.0731     6.0960     6.8372     7.9634     1.4671
 LSTM_wo_count_sum rf         0.0485     6.1642     6.9961     8.0252     1.4825    
 LSTM_wo_count_sum roberta    0.1393     6.1762     6.9969     8.0470     1.4810    
 LSTM_wo_count_sum svm        0.0284     6.1585     6.9796     8.0217     1.4797    
+LSTM_wo_sum     deberta    0.0899     6.1210     6.9013     7.9863     1.4722    
+LSTM_wo_sum     finbert    0.1513     6.0130     6.7386     7.8873     1.4542    
+LSTM_wo_sum     lr         0.0867     6.2258     7.1615     8.0713     1.4932    
+LSTM_wo_sum     rf         0.0527     6.0992     6.8227     7.9795     1.4701    
+LSTM_wo_sum     roberta    0.0827     6.2649     7.1905     8.1239     1.4995    
+LSTM_wo_sum     svm        0.0413     6.2318     7.1690     8.0836     1.4956    
+LSTM_wo_majority deberta    0.0963     6.1664     7.0078     8.0340     1.4824    
+LSTM_wo_majority finbert    0.1375     6.1687     7.0151     8.0302     1.4820    
+LSTM_wo_majority lr         0.1083     6.1286     6.9352     8.0061     1.4717    
+LSTM_wo_majority rf         0.1010     6.1177     6.9177     7.9968     1.4688    
+LSTM_wo_majority roberta    0.0617     6.2232     7.1119     8.0889     1.4945    
+LSTM_wo_majority svm        0.1039     6.1308     6.9480     8.0072     1.4710    
+LSTM_price      deberta    0.1438     6.0629     6.7990     7.9499     1.4615    
+LSTM_price      finbert    0.1438     6.0629     6.7990     7.9499     1.4615    
+LSTM_price      lr         0.1438     6.0629     6.7990     7.9499     1.4615    
+LSTM_price      rf         0.1438     6.0629     6.7990     7.9499     1.4615    
+LSTM_price      roberta    0.1438     6.0629     6.7990     7.9499     1.4615    
+LSTM_price      svm        0.1438     6.0629     6.7990     7.9499     1.4615    
 
 BEST PERFORMING VARIANT BY METRIC:
 ----------------------------------------
@@ -106,10 +152,28 @@ LSTM_wo_count_sum lr         0.0889     0.0338     0.0340     0.0004     0.0392 
 LSTM_wo_count_sum rf         0.0625     0.0331     0.0333     0.0004     0.0387     2.1106    
 LSTM_wo_count_sum roberta    0.1573     0.0332     0.0334     0.0004     0.0388     2.1146    
 LSTM_wo_count_sum svm        0.0421     0.0330     0.0332     0.0004     0.0386     2.1038    
+LSTM_wo_sum     deberta    0.1216     0.0329     0.0331     0.0004     0.0385     2.0987    
+LSTM_wo_sum     finbert    0.1759     0.0330     0.0332     0.0004     0.0386     2.1108    
+LSTM_wo_sum     lr         0.1022     0.0335     0.0337     0.0004     0.0390     2.1311    
+LSTM_wo_sum     rf         0.0677     0.0330     0.0332     0.0004     0.0386     2.1062    
+LSTM_wo_sum     roberta    0.1186     0.0334     0.0336     0.0004     0.0390     2.1241    
+LSTM_wo_sum     svm        0.0509     0.0333     0.0335     0.0004     0.0389     2.1221    
+LSTM_wo_majority deberta    0.1260     0.0330     0.0331     0.0004     0.0386     2.1028    
+LSTM_wo_majority finbert    0.1552     0.0337     0.0339     0.0004     0.0392     2.1389    
+LSTM_wo_majority lr         0.1444     0.0328     0.0330     0.0004     0.0384     2.0929    
+LSTM_wo_majority rf         0.1373     0.0328     0.0329     0.0004     0.0384     2.0915    
+LSTM_wo_majority roberta    0.0996     0.0334     0.0336     0.0004     0.0390     2.1277    
+LSTM_wo_majority svm        0.1442     0.0330     0.0332     0.0004     0.0386     2.1046    
+LSTM_price      deberta    0.1537     0.0324     0.0326     0.0004     0.0381     2.0703    
+LSTM_price      finbert    0.1537     0.0324     0.0326     0.0004     0.0381     2.0703    
+LSTM_price      lr         0.1537     0.0324     0.0326     0.0004     0.0381     2.0703    
+LSTM_price      rf         0.1537     0.0324     0.0326     0.0004     0.0381     2.0703    
+LSTM_price      roberta    0.1537     0.0324     0.0326     0.0004     0.0381     2.0703    
+LSTM_price      svm        0.1537     0.0324     0.0326     0.0004     0.0381     2.0703    
 
 BEST PERFORMING VARIANT BY METRIC:
 ----------------------------------------
-CORR           : LSTM (finbert) = 0.1697
+CORR           : LSTM_wo_sum (finbert) = 0.1759
 MAE            : LSTM_wo_count_sum (finbert) = 0.0321
 MAPE           : LSTM_wo_count_sum (finbert) = 0.0323
 MSLE           : LSTM_wo_count_sum (finbert) = 0.0004
@@ -139,10 +203,28 @@ LSTM_wo_count_sum lr         0.9023     11.9287    0.0384     0.0025     14.7424
 LSTM_wo_count_sum rf         0.9057     12.4438    0.0397     0.0025     15.1143    0.5926    
 LSTM_wo_count_sum roberta    0.9067     11.5947    0.0372     0.0024     14.3352    0.5425    
 LSTM_wo_count_sum svm        0.9026     11.6472    0.0373     0.0023     14.4363    0.5626    
+LSTM_wo_sum     deberta    0.8620     14.7550    0.0462     0.0032     17.0715    0.6685    
+LSTM_wo_sum     finbert    0.8887     18.7627    0.0633     0.0064     21.5101    0.8948    
+LSTM_wo_sum     lr         0.8876     13.8731    0.0443     0.0029     16.4976    0.6702    
+LSTM_wo_sum     rf         0.8845     13.5342    0.0427     0.0028     16.3635    0.6510    
+LSTM_wo_sum     roberta    0.8879     13.4677    0.0427     0.0030     16.4567    0.6335    
+LSTM_wo_sum     svm        0.8850     13.3851    0.0420     0.0028     16.2289    0.6417    
+LSTM_wo_majority deberta    0.8784     14.4564    0.0455     0.0031     17.1773    0.6766    
+LSTM_wo_majority finbert    0.8839     15.6369    0.0497     0.0037     18.4597    0.7429    
+LSTM_wo_majority lr         0.8964     13.9322    0.0443     0.0030     16.6901    0.6666    
+LSTM_wo_majority rf         0.8945     14.4413    0.0455     0.0032     17.3350    0.6889    
+LSTM_wo_majority roberta    0.8855     13.5495    0.0427     0.0029     16.6136    0.6593    
+LSTM_wo_majority svm        0.8990     13.7213    0.0431     0.0029     16.5296    0.6570    
+LSTM_price      deberta    0.9178     12.0457    0.0380     0.0023     14.7577    0.5769    
+LSTM_price      finbert    0.9178     12.0457    0.0380     0.0023     14.7577    0.5769    
+LSTM_price      lr         0.9178     12.0457    0.0380     0.0023     14.7577    0.5769    
+LSTM_price      rf         0.9178     12.0457    0.0380     0.0023     14.7577    0.5769    
+LSTM_price      roberta    0.9178     12.0457    0.0380     0.0023     14.7577    0.5769    
+LSTM_price      svm        0.9178     12.0457    0.0380     0.0023     14.7577    0.5769    
 
 BEST PERFORMING VARIANT BY METRIC:
 ----------------------------------------
-CORR           : LSTM_wo_count_sum (roberta) = 0.9067
+CORR           : LSTM_price (deberta) = 0.9178
 MAE            : LSTM_wo_count_sum (roberta) = 11.5947
 MAPE           : LSTM_wo_count_sum (roberta) = 0.0372
 MSLE           : LSTM_wo_count_sum (deberta) = 0.0023
@@ -152,13 +234,827 @@ RSE            : LSTM_wo_count_sum (roberta) = 0.5425
 SUMMARY STATISTICS
 ========================================
 
-Total possible combinations: 72
-Available combinations: 72
+Total possible combinations: 144
+Available combinations: 144
 Coverage: 100.0%
 
 Variant Coverage:
   LSTM           : 24/24 combinations
   LSTM_wo_count  : 24/24 combinations
   LSTM_wo_count_sum: 24/24 combinations
+  LSTM_wo_sum    : 24/24 combinations
+  LSTM_wo_majority: 24/24 combinations
+  LSTM_price     : 24/24 combinations
 
 Analysis complete!
+========================================================================================================================
+STATISTICAL SIGNIFICANCE TESTS
+========================================================================================================================
+
+Test: Wilcoxon signed-rank (paired) / Mann-Whitney U (unpaired fallback)
+Effect size: Vargha-Delaney A12 (>0.5 means variant_a tends higher)
+Significance: *** p<0.001, ** p<0.01, * p<0.05, ns not significant
+
+Variant_A            Variant_B            Sentiment  Output          Metric         Mean_A   Mean_B    N Test            p-value    A12  Sig
+--------------------------------------------------------------------------------------------------------------------------------------------
+LSTM                 LSTM_wo_count_sum    deberta    Binary_Price    AUC            0.5471   0.5450   50 Wilcoxon       0.687682  0.446   ns
+LSTM                 LSTM_wo_count_sum    deberta    Binary_Price    Accuracy       0.5714   0.5749   50 Wilcoxon       0.703096  0.473   ns
+LSTM                 LSTM_wo_count_sum    deberta    Binary_Price    F1-Score       0.5344   0.5384   50 Wilcoxon       0.708952  0.452   ns
+LSTM                 LSTM_wo_count_sum    deberta    Binary_Price    Precision      0.6165   0.6027   50 Wilcoxon       0.490326  0.548   ns
+LSTM                 LSTM_wo_count_sum    deberta    Binary_Price    Recall         0.5714   0.5749   50 Wilcoxon       0.703096  0.473   ns
+LSTM                 LSTM_wo_count_sum    deberta    Delta_Price     CORR           0.0949   0.0932   50 Wilcoxon       0.916186  0.517   ns
+LSTM                 LSTM_wo_count_sum    deberta    Delta_Price     MAE            6.2092   6.0778   50 Wilcoxon       0.002799  0.547   **
+LSTM                 LSTM_wo_count_sum    deberta    Delta_Price     MAPE           7.0767   6.7962   40 Wilcoxon       0.002061  0.556   **
+LSTM                 LSTM_wo_count_sum    deberta    Delta_Price     RMSE           8.0604   7.9525   50 Wilcoxon       0.005758  0.537   **
+LSTM                 LSTM_wo_count_sum    deberta    Delta_Price     RSE            1.4907   1.4624   50 Wilcoxon       0.000489  0.536  ***
+LSTM                 LSTM_wo_count_sum    deberta    Factor_Price    CORR           0.1128   0.1056   50 Wilcoxon       0.514809  0.539   ns
+LSTM                 LSTM_wo_count_sum    deberta    Factor_Price    MAE            0.0330   0.0326   50 Wilcoxon       0.127993  0.517   ns
+LSTM                 LSTM_wo_count_sum    deberta    Factor_Price    MAPE           0.0331   0.0328   50 Wilcoxon       0.135498  0.518   ns
+LSTM                 LSTM_wo_count_sum    deberta    Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.105255  0.518   ns
+LSTM                 LSTM_wo_count_sum    deberta    Factor_Price    RMSE           0.0385   0.0382   50 Wilcoxon       0.105255  0.516   ns
+LSTM                 LSTM_wo_count_sum    deberta    Factor_Price    RSE            2.0984   2.0812   50 Wilcoxon       0.146018  0.514   ns
+LSTM                 LSTM_wo_count_sum    deberta    Float_Price     CORR           0.8529   0.8924   50 Wilcoxon       0.000000  0.356  ***
+LSTM                 LSTM_wo_count_sum    deberta    Float_Price     MAE           16.7735  11.8021   50 Wilcoxon       0.000000  0.669  ***
+LSTM                 LSTM_wo_count_sum    deberta    Float_Price     MAPE           0.0522   0.0377   50 Wilcoxon       0.000000  0.779  ***
+LSTM                 LSTM_wo_count_sum    deberta    Float_Price     MSLE           0.0040   0.0023   50 Wilcoxon       0.000000  0.768  ***
+LSTM                 LSTM_wo_count_sum    deberta    Float_Price     RMSE          19.1100  14.4694   50 Wilcoxon       0.000000  0.655  ***
+LSTM                 LSTM_wo_count_sum    deberta    Float_Price     RSE            0.7561   0.5680   50 Wilcoxon       0.000000  0.757  ***
+LSTM                 LSTM_wo_count_sum    finbert    Binary_Price    AUC            0.5619   0.5160   50 Wilcoxon       0.000125  0.702  ***
+LSTM                 LSTM_wo_count_sum    finbert    Binary_Price    Accuracy       0.5799   0.5446   50 Wilcoxon       0.000552  0.668  ***
+LSTM                 LSTM_wo_count_sum    finbert    Binary_Price    F1-Score       0.5642   0.5017   50 Wilcoxon       0.000009  0.733  ***
+LSTM                 LSTM_wo_count_sum    finbert    Binary_Price    Precision      0.6014   0.5854   50 Wilcoxon       0.218662  0.559   ns
+LSTM                 LSTM_wo_count_sum    finbert    Binary_Price    Recall         0.5799   0.5446   50 Wilcoxon       0.000552  0.668  ***
+LSTM                 LSTM_wo_count_sum    finbert    Delta_Price     CORR           0.1629   0.1163   50 Wilcoxon       0.000006  0.716  ***
+LSTM                 LSTM_wo_count_sum    finbert    Delta_Price     MAE            6.1385   5.9786   50 Wilcoxon       0.140684  0.552   ns
+LSTM                 LSTM_wo_count_sum    finbert    Delta_Price     MAPE           6.9519   6.6808   40 Wilcoxon       0.105813  0.522   ns
+LSTM                 LSTM_wo_count_sum    finbert    Delta_Price     RMSE           7.9943   7.8610   50 Wilcoxon       0.148742  0.516   ns
+LSTM                 LSTM_wo_count_sum    finbert    Delta_Price     RSE            1.4731   1.4504   50 Wilcoxon       0.194277  0.516   ns
+LSTM                 LSTM_wo_count_sum    finbert    Factor_Price    CORR           0.1697   0.1383   50 Wilcoxon       0.001064  0.694   **
+LSTM                 LSTM_wo_count_sum    finbert    Factor_Price    MAE            0.0332   0.0321   50 Wilcoxon       0.000551  0.570  ***
+LSTM                 LSTM_wo_count_sum    finbert    Factor_Price    MAPE           0.0334   0.0323   50 Wilcoxon       0.000597  0.568  ***
+LSTM                 LSTM_wo_count_sum    finbert    Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.000597  0.540  ***
+LSTM                 LSTM_wo_count_sum    finbert    Factor_Price    RMSE           0.0388   0.0378   50 Wilcoxon       0.000698  0.542  ***
+LSTM                 LSTM_wo_count_sum    finbert    Factor_Price    RSE            2.1162   2.0667   50 Wilcoxon       0.000698  0.535  ***
+LSTM                 LSTM_wo_count_sum    finbert    Float_Price     CORR           0.8762   0.9042   50 Wilcoxon       0.000000  0.333  ***
+LSTM                 LSTM_wo_count_sum    finbert    Float_Price     MAE           20.8939  15.3251   50 Wilcoxon       0.000000  0.699  ***
+LSTM                 LSTM_wo_count_sum    finbert    Float_Price     MAPE           0.0704   0.0513   50 Wilcoxon       0.000000  0.745  ***
+LSTM                 LSTM_wo_count_sum    finbert    Float_Price     MSLE           0.0078   0.0042   50 Wilcoxon       0.000000  0.737  ***
+LSTM                 LSTM_wo_count_sum    finbert    Float_Price     RMSE          23.6901  17.9789   50 Wilcoxon       0.000000  0.679  ***
+LSTM                 LSTM_wo_count_sum    finbert    Float_Price     RSE            0.9919   0.7408   50 Wilcoxon       0.000000  0.731  ***
+LSTM                 LSTM_wo_count_sum    lr         Binary_Price    AUC            0.5587   0.5198   50 Wilcoxon       0.000433  0.712  ***
+LSTM                 LSTM_wo_count_sum    lr         Binary_Price    Accuracy       0.5761   0.5594   50 Wilcoxon       0.015702  0.619    *
+LSTM                 LSTM_wo_count_sum    lr         Binary_Price    F1-Score       0.5518   0.5275   50 Wilcoxon       0.048310  0.622    *
+LSTM                 LSTM_wo_count_sum    lr         Binary_Price    Precision      0.5983   0.5735   50 Wilcoxon       0.028257  0.614    *
+LSTM                 LSTM_wo_count_sum    lr         Binary_Price    Recall         0.5761   0.5594   50 Wilcoxon       0.015702  0.619    *
+LSTM                 LSTM_wo_count_sum    lr         Delta_Price     CORR           0.0882   0.0731   50 Wilcoxon       0.032862  0.574    *
+LSTM                 LSTM_wo_count_sum    lr         Delta_Price     MAE            6.0400   6.0960   50 Wilcoxon       0.241220  0.480   ns
+LSTM                 LSTM_wo_count_sum    lr         Delta_Price     MAPE           6.7013   6.8372   40 Wilcoxon       0.247927  0.483   ns
+LSTM                 LSTM_wo_count_sum    lr         Delta_Price     RMSE           7.9214   7.9634   50 Wilcoxon       0.318325  0.484   ns
+LSTM                 LSTM_wo_count_sum    lr         Delta_Price     RSE            1.4522   1.4671   50 Wilcoxon       0.123169  0.485   ns
+LSTM                 LSTM_wo_count_sum    lr         Factor_Price    CORR           0.1045   0.0889   50 Wilcoxon       0.011201  0.584    *
+LSTM                 LSTM_wo_count_sum    lr         Factor_Price    MAE            0.0332   0.0338   50 Wilcoxon       0.146018  0.465   ns
+LSTM                 LSTM_wo_count_sum    lr         Factor_Price    MAPE           0.0334   0.0340   50 Wilcoxon       0.130459  0.466   ns
+LSTM                 LSTM_wo_count_sum    lr         Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.087601  0.481   ns
+LSTM                 LSTM_wo_count_sum    lr         Factor_Price    RMSE           0.0387   0.0392   50 Wilcoxon       0.204476  0.482   ns
+LSTM                 LSTM_wo_count_sum    lr         Factor_Price    RSE            2.1117   2.1458   50 Wilcoxon       0.059356  0.483   ns
+LSTM                 LSTM_wo_count_sum    lr         Float_Price     CORR           0.8871   0.9023   50 Wilcoxon       0.000000  0.364  ***
+LSTM                 LSTM_wo_count_sum    lr         Float_Price     MAE           14.4949  11.9287   50 Wilcoxon       0.000014  0.649  ***
+LSTM                 LSTM_wo_count_sum    lr         Float_Price     MAPE           0.0464   0.0384   50 Wilcoxon       0.000023  0.702  ***
+LSTM                 LSTM_wo_count_sum    lr         Float_Price     MSLE           0.0032   0.0025   50 Wilcoxon       0.000324  0.667  ***
+LSTM                 LSTM_wo_count_sum    lr         Float_Price     RMSE          17.1301  14.7424   50 Wilcoxon       0.000221  0.622  ***
+LSTM                 LSTM_wo_count_sum    lr         Float_Price     RSE            0.7006   0.5832   50 Wilcoxon       0.000079  0.676  ***
+LSTM                 LSTM_wo_count_sum    rf         Binary_Price    AUC            0.5493   0.5290   50 Wilcoxon       0.105255  0.582   ns
+LSTM                 LSTM_wo_count_sum    rf         Binary_Price    Accuracy       0.5666   0.5606   50 Wilcoxon       0.660486  0.532   ns
+LSTM                 LSTM_wo_count_sum    rf         Binary_Price    F1-Score       0.5392   0.5208   50 Wilcoxon       0.788753  0.525   ns
+LSTM                 LSTM_wo_count_sum    rf         Binary_Price    Precision      0.6032   0.5939   50 Wilcoxon       0.848244  0.522   ns
+LSTM                 LSTM_wo_count_sum    rf         Binary_Price    Recall         0.5666   0.5606   50 Wilcoxon       0.660486  0.532   ns
+LSTM                 LSTM_wo_count_sum    rf         Delta_Price     CORR           0.0582   0.0485   50 Wilcoxon       0.132961  0.523   ns
+LSTM                 LSTM_wo_count_sum    rf         Delta_Price     MAE            6.0888   6.1642   50 Wilcoxon       0.148742  0.477   ns
+LSTM                 LSTM_wo_count_sum    rf         Delta_Price     MAPE           6.7763   6.9961   40 Wilcoxon       0.079329  0.469   ns
+LSTM                 LSTM_wo_count_sum    rf         Delta_Price     RMSE           7.9703   8.0252   50 Wilcoxon       0.229748  0.482   ns
+LSTM                 LSTM_wo_count_sum    rf         Delta_Price     RSE            1.4630   1.4825   50 Wilcoxon       0.089438  0.484   ns
+LSTM                 LSTM_wo_count_sum    rf         Factor_Price    CORR           0.0701   0.0625   50 Wilcoxon       0.148742  0.521   ns
+LSTM                 LSTM_wo_count_sum    rf         Factor_Price    MAE            0.0335   0.0331   50 Wilcoxon       0.113940  0.532   ns
+LSTM                 LSTM_wo_count_sum    rf         Factor_Price    MAPE           0.0337   0.0333   50 Wilcoxon       0.120810  0.531   ns
+LSTM                 LSTM_wo_count_sum    rf         Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.132961  0.522   ns
+LSTM                 LSTM_wo_count_sum    rf         Factor_Price    RMSE           0.0391   0.0387   50 Wilcoxon       0.113940  0.523   ns
+LSTM                 LSTM_wo_count_sum    rf         Factor_Price    RSE            2.1355   2.1106   50 Wilcoxon       0.132961  0.520   ns
+LSTM                 LSTM_wo_count_sum    rf         Float_Price     CORR           0.8847   0.9057   50 Wilcoxon       0.000000  0.360  ***
+LSTM                 LSTM_wo_count_sum    rf         Float_Price     MAE           13.6298  12.4438   50 Wilcoxon       0.111718  0.571   ns
+LSTM                 LSTM_wo_count_sum    rf         Float_Price     MAPE           0.0431   0.0397   50 Wilcoxon       0.118485  0.597   ns
+LSTM                 LSTM_wo_count_sum    rf         Float_Price     MSLE           0.0029   0.0025   50 Wilcoxon       0.171914  0.582   ns
+LSTM                 LSTM_wo_count_sum    rf         Float_Price     RMSE          16.4403  15.1143   50 Wilcoxon       0.120810  0.563   ns
+LSTM                 LSTM_wo_count_sum    rf         Float_Price     RSE            0.6561   0.5926   50 Wilcoxon       0.095133  0.612   ns
+LSTM                 LSTM_wo_count_sum    roberta    Binary_Price    AUC            0.5642   0.5265   50 Wilcoxon       0.000009  0.748  ***
+LSTM                 LSTM_wo_count_sum    roberta    Binary_Price    Accuracy       0.5822   0.5496   50 Wilcoxon       0.001236  0.685   **
+LSTM                 LSTM_wo_count_sum    roberta    Binary_Price    F1-Score       0.5606   0.5133   50 Wilcoxon       0.004178  0.654   **
+LSTM                 LSTM_wo_count_sum    roberta    Binary_Price    Precision      0.6103   0.5924   50 Wilcoxon       0.063466  0.584   ns
+LSTM                 LSTM_wo_count_sum    roberta    Binary_Price    Recall         0.5822   0.5496   50 Wilcoxon       0.001282  0.685   **
+LSTM                 LSTM_wo_count_sum    roberta    Delta_Price     CORR           0.0736   0.1393   50 Wilcoxon       0.000015  0.210  ***
+LSTM                 LSTM_wo_count_sum    roberta    Delta_Price     MAE            6.2248   6.1762   50 Wilcoxon       0.085793  0.525   ns
+LSTM                 LSTM_wo_count_sum    roberta    Delta_Price     MAPE           7.0408   6.9969   40 Wilcoxon       0.333566  0.512   ns
+LSTM                 LSTM_wo_count_sum    roberta    Delta_Price     RMSE           8.0954   8.0470   50 Wilcoxon       0.103166  0.526   ns
+LSTM                 LSTM_wo_count_sum    roberta    Delta_Price     RSE            1.4923   1.4810   50 Wilcoxon       0.069302  0.525   ns
+LSTM                 LSTM_wo_count_sum    roberta    Factor_Price    CORR           0.0959   0.1573   50 Wilcoxon       0.000003  0.269  ***
+LSTM                 LSTM_wo_count_sum    roberta    Factor_Price    MAE            0.0343   0.0332   50 Wilcoxon       0.000262  0.564  ***
+LSTM                 LSTM_wo_count_sum    roberta    Factor_Price    MAPE           0.0345   0.0334   50 Wilcoxon       0.000194  0.559  ***
+LSTM                 LSTM_wo_count_sum    roberta    Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.000104  0.549  ***
+LSTM                 LSTM_wo_count_sum    roberta    Factor_Price    RMSE           0.0399   0.0388   50 Wilcoxon       0.000274  0.548  ***
+LSTM                 LSTM_wo_count_sum    roberta    Factor_Price    RSE            2.1799   2.1146   50 Wilcoxon       0.000082  0.542  ***
+LSTM                 LSTM_wo_count_sum    roberta    Float_Price     CORR           0.8788   0.9067   50 Wilcoxon       0.000000  0.358  ***
+LSTM                 LSTM_wo_count_sum    roberta    Float_Price     MAE           14.8600  11.5947   50 Wilcoxon       0.000109  0.609  ***
+LSTM                 LSTM_wo_count_sum    roberta    Float_Price     MAPE           0.0463   0.0372   50 Wilcoxon       0.000178  0.676  ***
+LSTM                 LSTM_wo_count_sum    roberta    Float_Price     MSLE           0.0034   0.0024   50 Wilcoxon       0.000194  0.673  ***
+LSTM                 LSTM_wo_count_sum    roberta    Float_Price     RMSE          17.8672  14.3352   50 Wilcoxon       0.000068  0.602  ***
+LSTM                 LSTM_wo_count_sum    roberta    Float_Price     RSE            0.6867   0.5425   50 Wilcoxon       0.000011  0.740  ***
+LSTM                 LSTM_wo_count_sum    svm        Binary_Price    AUC            0.5530   0.5547   50 Wilcoxon       0.980160  0.504   ns
+LSTM                 LSTM_wo_count_sum    svm        Binary_Price    Accuracy       0.5720   0.5714   50 Wilcoxon       0.973847  0.520   ns
+LSTM                 LSTM_wo_count_sum    svm        Binary_Price    F1-Score       0.5541   0.5486   50 Wilcoxon       0.587731  0.548   ns
+LSTM                 LSTM_wo_count_sum    svm        Binary_Price    Precision      0.5955   0.6075   50 Wilcoxon       0.114877  0.422   ns
+LSTM                 LSTM_wo_count_sum    svm        Binary_Price    Recall         0.5720   0.5714   50 Wilcoxon       0.973847  0.520   ns
+LSTM                 LSTM_wo_count_sum    svm        Delta_Price     CORR           0.0493   0.0284   50 Wilcoxon       0.002440  0.584   **
+LSTM                 LSTM_wo_count_sum    svm        Delta_Price     MAE            6.0972   6.1585   50 Wilcoxon       0.367343  0.481   ns
+LSTM                 LSTM_wo_count_sum    svm        Delta_Price     MAPE           6.7960   6.9796   40 Wilcoxon       0.247927  0.472   ns
+LSTM                 LSTM_wo_count_sum    svm        Delta_Price     RMSE           7.9752   8.0217   50 Wilcoxon       0.454788  0.486   ns
+LSTM                 LSTM_wo_count_sum    svm        Delta_Price     RSE            1.4642   1.4797   50 Wilcoxon       0.286642  0.487   ns
+LSTM                 LSTM_wo_count_sum    svm        Factor_Price    CORR           0.0560   0.0421   50 Wilcoxon       0.013305  0.565    *
+LSTM                 LSTM_wo_count_sum    svm        Factor_Price    MAE            0.0330   0.0330   50 Wilcoxon       0.759433  0.500   ns
+LSTM                 LSTM_wo_count_sum    svm        Factor_Price    MAPE           0.0332   0.0332   50 Wilcoxon       0.737661  0.500   ns
+LSTM                 LSTM_wo_count_sum    svm        Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.694746  0.504   ns
+LSTM                 LSTM_wo_count_sum    svm        Factor_Price    RMSE           0.0386   0.0386   50 Wilcoxon       0.931384  0.503   ns
+LSTM                 LSTM_wo_count_sum    svm        Factor_Price    RSE            2.1033   2.1038   50 Wilcoxon       0.673634  0.504   ns
+LSTM                 LSTM_wo_count_sum    svm        Float_Price     CORR           0.8835   0.9026   50 Wilcoxon       0.000000  0.358  ***
+LSTM                 LSTM_wo_count_sum    svm        Float_Price     MAE           14.2921  11.6472   50 Wilcoxon       0.000065  0.636  ***
+LSTM                 LSTM_wo_count_sum    svm        Float_Price     MAPE           0.0449   0.0373   50 Wilcoxon       0.000082  0.701  ***
+LSTM                 LSTM_wo_count_sum    svm        Float_Price     MSLE           0.0031   0.0023   50 Wilcoxon       0.000509  0.668  ***
+LSTM                 LSTM_wo_count_sum    svm        Float_Price     RMSE          17.1107  14.4363   50 Wilcoxon       0.000262  0.618  ***
+LSTM                 LSTM_wo_count_sum    svm        Float_Price     RSE            0.6817   0.5626   50 Wilcoxon       0.000212  0.691  ***
+LSTM                 LSTM_wo_count        deberta    Binary_Price    AUC            0.5471   0.5583   50 Wilcoxon       0.135498  0.422   ns
+LSTM                 LSTM_wo_count        deberta    Binary_Price    Accuracy       0.5714   0.5817   50 Wilcoxon       0.248943  0.441   ns
+LSTM                 LSTM_wo_count        deberta    Binary_Price    F1-Score       0.5344   0.5613   50 Wilcoxon       0.033688  0.418    *
+LSTM                 LSTM_wo_count        deberta    Binary_Price    Precision      0.6165   0.6000   50 Wilcoxon       0.215052  0.573   ns
+LSTM                 LSTM_wo_count        deberta    Binary_Price    Recall         0.5714   0.5817   50 Wilcoxon       0.248943  0.441   ns
+LSTM                 LSTM_wo_count        deberta    Delta_Price     CORR           0.0949   0.0996   50 Wilcoxon       0.938992  0.488   ns
+LSTM                 LSTM_wo_count        deberta    Delta_Price     MAE            6.2092   6.1796   50 Wilcoxon       0.449007  0.510   ns
+LSTM                 LSTM_wo_count        deberta    Delta_Price     MAPE           7.0767   7.0399   40 Wilcoxon       0.580807  0.521   ns
+LSTM                 LSTM_wo_count        deberta    Delta_Price     RMSE           8.0604   8.0365   50 Wilcoxon       0.639009  0.515   ns
+LSTM                 LSTM_wo_count        deberta    Delta_Price     RSE            1.4907   1.4848   50 Wilcoxon       0.342283  0.515   ns
+LSTM                 LSTM_wo_count        deberta    Factor_Price    CORR           0.1128   0.1263   50 Wilcoxon       0.041932  0.417    *
+LSTM                 LSTM_wo_count        deberta    Factor_Price    MAE            0.0330   0.0329   50 Wilcoxon       0.893447  0.493   ns
+LSTM                 LSTM_wo_count        deberta    Factor_Price    MAPE           0.0331   0.0331   50 Wilcoxon       0.878334  0.495   ns
+LSTM                 LSTM_wo_count        deberta    Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.680645  0.495   ns
+LSTM                 LSTM_wo_count        deberta    Factor_Price    RMSE           0.0385   0.0385   50 Wilcoxon       0.840754  0.495   ns
+LSTM                 LSTM_wo_count        deberta    Factor_Price    RSE            2.0984   2.0998   50 Wilcoxon       0.611851  0.495   ns
+LSTM                 LSTM_wo_count        deberta    Float_Price     CORR           0.8529   0.8725   50 Wilcoxon       0.000000  0.408  ***
+LSTM                 LSTM_wo_count        deberta    Float_Price     MAE           16.7735  15.9146   50 Wilcoxon       0.073956  0.520   ns
+LSTM                 LSTM_wo_count        deberta    Float_Price     MAPE           0.0522   0.0494   50 Wilcoxon       0.030486  0.573    *
+LSTM                 LSTM_wo_count        deberta    Float_Price     MSLE           0.0040   0.0036   50 Wilcoxon       0.130459  0.562   ns
+LSTM                 LSTM_wo_count        deberta    Float_Price     RMSE          19.1100  18.4888   50 Wilcoxon       0.171914  0.517   ns
+LSTM                 LSTM_wo_count        deberta    Float_Price     RSE            0.7561   0.7251   50 Wilcoxon       0.162932  0.525   ns
+LSTM                 LSTM_wo_count        finbert    Binary_Price    AUC            0.5619   0.5365   50 Wilcoxon       0.041932  0.600    *
+LSTM                 LSTM_wo_count        finbert    Binary_Price    Accuracy       0.5799   0.5644   50 Wilcoxon       0.164898  0.578   ns
+LSTM                 LSTM_wo_count        finbert    Binary_Price    F1-Score       0.5642   0.5325   50 Wilcoxon       0.058098  0.635   ns
+LSTM                 LSTM_wo_count        finbert    Binary_Price    Precision      0.6014   0.5887   50 Wilcoxon       0.458649  0.528   ns
+LSTM                 LSTM_wo_count        finbert    Binary_Price    Recall         0.5799   0.5644   50 Wilcoxon       0.164898  0.578   ns
+LSTM                 LSTM_wo_count        finbert    Delta_Price     CORR           0.1629   0.1459   50 Wilcoxon       0.036270  0.600    *
+LSTM                 LSTM_wo_count        finbert    Delta_Price     MAE            6.1385   6.1047   50 Wilcoxon       0.946606  0.513   ns
+LSTM                 LSTM_wo_count        finbert    Delta_Price     MAPE           6.9519   6.9230   40 Wilcoxon       0.899515  0.494   ns
+LSTM                 LSTM_wo_count        finbert    Delta_Price     RMSE           7.9943   7.9627   50 Wilcoxon       0.855748  0.499   ns
+LSTM                 LSTM_wo_count        finbert    Delta_Price     RSE            1.4731   1.4714   50 Wilcoxon       0.659698  0.499   ns
+LSTM                 LSTM_wo_count        finbert    Factor_Price    CORR           0.1697   0.1671   50 Wilcoxon       0.810940  0.483   ns
+LSTM                 LSTM_wo_count        finbert    Factor_Price    MAE            0.0332   0.0327   50 Wilcoxon       0.171914  0.534   ns
+LSTM                 LSTM_wo_count        finbert    Factor_Price    MAPE           0.0334   0.0329   50 Wilcoxon       0.171914  0.531   ns
+LSTM                 LSTM_wo_count        finbert    Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.157140  0.516   ns
+LSTM                 LSTM_wo_count        finbert    Factor_Price    RMSE           0.0388   0.0383   50 Wilcoxon       0.181255  0.518   ns
+LSTM                 LSTM_wo_count        finbert    Factor_Price    RSE            2.1162   2.0908   50 Wilcoxon       0.291035  0.517   ns
+LSTM                 LSTM_wo_count        finbert    Float_Price     CORR           0.8762   0.8916   50 Wilcoxon       0.000000  0.369  ***
+LSTM                 LSTM_wo_count        finbert    Float_Price     MAE           20.8939  17.8136   50 Wilcoxon       0.000024  0.632  ***
+LSTM                 LSTM_wo_count        finbert    Float_Price     MAPE           0.0704   0.0593   50 Wilcoxon       0.000012  0.636  ***
+LSTM                 LSTM_wo_count        finbert    Float_Price     MSLE           0.0078   0.0055   50 Wilcoxon       0.000013  0.640  ***
+LSTM                 LSTM_wo_count        finbert    Float_Price     RMSE          23.6901  20.5035   50 Wilcoxon       0.000013  0.618  ***
+LSTM                 LSTM_wo_count        finbert    Float_Price     RSE            0.9919   0.8465   50 Wilcoxon       0.000006  0.651  ***
+LSTM                 LSTM_wo_count        lr         Binary_Price    AUC            0.5587   0.5198   50 Wilcoxon       0.000433  0.712  ***
+LSTM                 LSTM_wo_count        lr         Binary_Price    Accuracy       0.5761   0.5594   50 Wilcoxon       0.015702  0.619    *
+LSTM                 LSTM_wo_count        lr         Binary_Price    F1-Score       0.5518   0.5275   50 Wilcoxon       0.048310  0.622    *
+LSTM                 LSTM_wo_count        lr         Binary_Price    Precision      0.5983   0.5735   50 Wilcoxon       0.028257  0.614    *
+LSTM                 LSTM_wo_count        lr         Binary_Price    Recall         0.5761   0.5594   50 Wilcoxon       0.015702  0.619    *
+LSTM                 LSTM_wo_count        lr         Delta_Price     CORR           0.0882   0.0731   50 Wilcoxon       0.032862  0.574    *
+LSTM                 LSTM_wo_count        lr         Delta_Price     MAE            6.0400   6.0960   50 Wilcoxon       0.241220  0.480   ns
+LSTM                 LSTM_wo_count        lr         Delta_Price     MAPE           6.7013   6.8372   40 Wilcoxon       0.247927  0.483   ns
+LSTM                 LSTM_wo_count        lr         Delta_Price     RMSE           7.9214   7.9634   50 Wilcoxon       0.318325  0.484   ns
+LSTM                 LSTM_wo_count        lr         Delta_Price     RSE            1.4522   1.4671   50 Wilcoxon       0.123169  0.485   ns
+LSTM                 LSTM_wo_count        lr         Factor_Price    CORR           0.1045   0.0889   50 Wilcoxon       0.011201  0.584    *
+LSTM                 LSTM_wo_count        lr         Factor_Price    MAE            0.0332   0.0338   50 Wilcoxon       0.146018  0.465   ns
+LSTM                 LSTM_wo_count        lr         Factor_Price    MAPE           0.0334   0.0340   50 Wilcoxon       0.130459  0.466   ns
+LSTM                 LSTM_wo_count        lr         Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.087601  0.481   ns
+LSTM                 LSTM_wo_count        lr         Factor_Price    RMSE           0.0387   0.0392   50 Wilcoxon       0.204476  0.482   ns
+LSTM                 LSTM_wo_count        lr         Factor_Price    RSE            2.1117   2.1458   50 Wilcoxon       0.059356  0.483   ns
+LSTM                 LSTM_wo_count        lr         Float_Price     CORR           0.8871   0.9023   50 Wilcoxon       0.000000  0.364  ***
+LSTM                 LSTM_wo_count        lr         Float_Price     MAE           14.4949  11.9287   50 Wilcoxon       0.000014  0.649  ***
+LSTM                 LSTM_wo_count        lr         Float_Price     MAPE           0.0464   0.0384   50 Wilcoxon       0.000023  0.702  ***
+LSTM                 LSTM_wo_count        lr         Float_Price     MSLE           0.0032   0.0025   50 Wilcoxon       0.000324  0.667  ***
+LSTM                 LSTM_wo_count        lr         Float_Price     RMSE          17.1301  14.7424   50 Wilcoxon       0.000221  0.622  ***
+LSTM                 LSTM_wo_count        lr         Float_Price     RSE            0.7006   0.5832   50 Wilcoxon       0.000079  0.676  ***
+LSTM                 LSTM_wo_count        rf         Binary_Price    AUC            0.5493   0.5290   50 Wilcoxon       0.105255  0.582   ns
+LSTM                 LSTM_wo_count        rf         Binary_Price    Accuracy       0.5666   0.5606   50 Wilcoxon       0.660486  0.532   ns
+LSTM                 LSTM_wo_count        rf         Binary_Price    F1-Score       0.5392   0.5208   50 Wilcoxon       0.788753  0.525   ns
+LSTM                 LSTM_wo_count        rf         Binary_Price    Precision      0.6032   0.5939   50 Wilcoxon       0.848244  0.522   ns
+LSTM                 LSTM_wo_count        rf         Binary_Price    Recall         0.5666   0.5606   50 Wilcoxon       0.660486  0.532   ns
+LSTM                 LSTM_wo_count        rf         Delta_Price     CORR           0.0582   0.0485   50 Wilcoxon       0.132961  0.523   ns
+LSTM                 LSTM_wo_count        rf         Delta_Price     MAE            6.0888   6.1642   50 Wilcoxon       0.148742  0.477   ns
+LSTM                 LSTM_wo_count        rf         Delta_Price     MAPE           6.7763   6.9961   40 Wilcoxon       0.079329  0.469   ns
+LSTM                 LSTM_wo_count        rf         Delta_Price     RMSE           7.9703   8.0252   50 Wilcoxon       0.229748  0.482   ns
+LSTM                 LSTM_wo_count        rf         Delta_Price     RSE            1.4630   1.4825   50 Wilcoxon       0.089438  0.484   ns
+LSTM                 LSTM_wo_count        rf         Factor_Price    CORR           0.0701   0.0625   50 Wilcoxon       0.148742  0.521   ns
+LSTM                 LSTM_wo_count        rf         Factor_Price    MAE            0.0335   0.0331   50 Wilcoxon       0.113940  0.532   ns
+LSTM                 LSTM_wo_count        rf         Factor_Price    MAPE           0.0337   0.0333   50 Wilcoxon       0.120810  0.531   ns
+LSTM                 LSTM_wo_count        rf         Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.132961  0.522   ns
+LSTM                 LSTM_wo_count        rf         Factor_Price    RMSE           0.0391   0.0387   50 Wilcoxon       0.113940  0.523   ns
+LSTM                 LSTM_wo_count        rf         Factor_Price    RSE            2.1355   2.1106   50 Wilcoxon       0.132961  0.520   ns
+LSTM                 LSTM_wo_count        rf         Float_Price     CORR           0.8847   0.9057   50 Wilcoxon       0.000000  0.360  ***
+LSTM                 LSTM_wo_count        rf         Float_Price     MAE           13.6298  12.4438   50 Wilcoxon       0.111718  0.571   ns
+LSTM                 LSTM_wo_count        rf         Float_Price     MAPE           0.0431   0.0397   50 Wilcoxon       0.118485  0.597   ns
+LSTM                 LSTM_wo_count        rf         Float_Price     MSLE           0.0029   0.0025   50 Wilcoxon       0.171914  0.582   ns
+LSTM                 LSTM_wo_count        rf         Float_Price     RMSE          16.4403  15.1143   50 Wilcoxon       0.120810  0.563   ns
+LSTM                 LSTM_wo_count        rf         Float_Price     RSE            0.6561   0.5926   50 Wilcoxon       0.095133  0.612   ns
+LSTM                 LSTM_wo_count        roberta    Binary_Price    AUC            0.5642   0.5378   50 Wilcoxon       0.028984  0.617    *
+LSTM                 LSTM_wo_count        roberta    Binary_Price    Accuracy       0.5822   0.5615   50 Wilcoxon       0.024502  0.607    *
+LSTM                 LSTM_wo_count        roberta    Binary_Price    F1-Score       0.5606   0.5260   50 Wilcoxon       0.020666  0.601    *
+LSTM                 LSTM_wo_count        roberta    Binary_Price    Precision      0.6103   0.6076   50 Wilcoxon       0.752153  0.536   ns
+LSTM                 LSTM_wo_count        roberta    Binary_Price    Recall         0.5822   0.5615   50 Wilcoxon       0.024502  0.607    *
+LSTM                 LSTM_wo_count        roberta    Delta_Price     CORR           0.0736   0.1106   50 Wilcoxon       0.000203  0.314  ***
+LSTM                 LSTM_wo_count        roberta    Delta_Price     MAE            6.2248   6.1639   50 Wilcoxon       0.084016  0.522   ns
+LSTM                 LSTM_wo_count        roberta    Delta_Price     MAPE           7.0408   6.9677   40 Wilcoxon       0.264874  0.517   ns
+LSTM                 LSTM_wo_count        roberta    Delta_Price     RMSE           8.0954   8.0385   50 Wilcoxon       0.103166  0.518   ns
+LSTM                 LSTM_wo_count        roberta    Delta_Price     RSE            1.4923   1.4808   50 Wilcoxon       0.064886  0.519   ns
+LSTM                 LSTM_wo_count        roberta    Factor_Price    CORR           0.0959   0.1473   50 Wilcoxon       0.000000  0.292  ***
+LSTM                 LSTM_wo_count        roberta    Factor_Price    MAE            0.0343   0.0330   50 Wilcoxon       0.001540  0.571   **
+LSTM                 LSTM_wo_count        roberta    Factor_Price    MAPE           0.0345   0.0332   50 Wilcoxon       0.001330  0.564   **
+LSTM                 LSTM_wo_count        roberta    Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.000551  0.552  ***
+LSTM                 LSTM_wo_count        roberta    Factor_Price    RMSE           0.0399   0.0386   50 Wilcoxon       0.001485  0.551   **
+LSTM                 LSTM_wo_count        roberta    Factor_Price    RSE            2.1799   2.1019   50 Wilcoxon       0.000451  0.544  ***
+LSTM                 LSTM_wo_count        roberta    Float_Price     CORR           0.8788   0.8939   50 Wilcoxon       0.000000  0.383  ***
+LSTM                 LSTM_wo_count        roberta    Float_Price     MAE           14.8600  12.9723   50 Wilcoxon       0.000551  0.568  ***
+LSTM                 LSTM_wo_count        roberta    Float_Price     MAPE           0.0463   0.0404   50 Wilcoxon       0.000262  0.636  ***
+LSTM                 LSTM_wo_count        roberta    Float_Price     MSLE           0.0034   0.0027   50 Wilcoxon       0.000221  0.630  ***
+LSTM                 LSTM_wo_count        roberta    Float_Price     RMSE          17.8672  15.8555   50 Wilcoxon       0.000298  0.558  ***
+LSTM                 LSTM_wo_count        roberta    Float_Price     RSE            0.6867   0.5997   50 Wilcoxon       0.000049  0.629  ***
+LSTM                 LSTM_wo_count        svm        Binary_Price    AUC            0.5530   0.5547   50 Wilcoxon       0.980160  0.504   ns
+LSTM                 LSTM_wo_count        svm        Binary_Price    Accuracy       0.5720   0.5714   50 Wilcoxon       0.973847  0.520   ns
+LSTM                 LSTM_wo_count        svm        Binary_Price    F1-Score       0.5541   0.5486   50 Wilcoxon       0.587731  0.548   ns
+LSTM                 LSTM_wo_count        svm        Binary_Price    Precision      0.5955   0.6075   50 Wilcoxon       0.114877  0.422   ns
+LSTM                 LSTM_wo_count        svm        Binary_Price    Recall         0.5720   0.5714   50 Wilcoxon       0.973847  0.520   ns
+LSTM                 LSTM_wo_count        svm        Delta_Price     CORR           0.0493   0.0284   50 Wilcoxon       0.002440  0.584   **
+LSTM                 LSTM_wo_count        svm        Delta_Price     MAE            6.0972   6.1585   50 Wilcoxon       0.367343  0.481   ns
+LSTM                 LSTM_wo_count        svm        Delta_Price     MAPE           6.7960   6.9796   40 Wilcoxon       0.247927  0.472   ns
+LSTM                 LSTM_wo_count        svm        Delta_Price     RMSE           7.9752   8.0217   50 Wilcoxon       0.454788  0.486   ns
+LSTM                 LSTM_wo_count        svm        Delta_Price     RSE            1.4642   1.4797   50 Wilcoxon       0.286642  0.487   ns
+LSTM                 LSTM_wo_count        svm        Factor_Price    CORR           0.0560   0.0421   50 Wilcoxon       0.013305  0.565    *
+LSTM                 LSTM_wo_count        svm        Factor_Price    MAE            0.0330   0.0330   50 Wilcoxon       0.759433  0.500   ns
+LSTM                 LSTM_wo_count        svm        Factor_Price    MAPE           0.0332   0.0332   50 Wilcoxon       0.737661  0.500   ns
+LSTM                 LSTM_wo_count        svm        Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.694746  0.504   ns
+LSTM                 LSTM_wo_count        svm        Factor_Price    RMSE           0.0386   0.0386   50 Wilcoxon       0.931384  0.503   ns
+LSTM                 LSTM_wo_count        svm        Factor_Price    RSE            2.1033   2.1038   50 Wilcoxon       0.673634  0.504   ns
+LSTM                 LSTM_wo_count        svm        Float_Price     CORR           0.8835   0.9026   50 Wilcoxon       0.000000  0.358  ***
+LSTM                 LSTM_wo_count        svm        Float_Price     MAE           14.2921  11.6472   50 Wilcoxon       0.000065  0.636  ***
+LSTM                 LSTM_wo_count        svm        Float_Price     MAPE           0.0449   0.0373   50 Wilcoxon       0.000082  0.701  ***
+LSTM                 LSTM_wo_count        svm        Float_Price     MSLE           0.0031   0.0023   50 Wilcoxon       0.000509  0.668  ***
+LSTM                 LSTM_wo_count        svm        Float_Price     RMSE          17.1107  14.4363   50 Wilcoxon       0.000262  0.618  ***
+LSTM                 LSTM_wo_count        svm        Float_Price     RSE            0.6817   0.5626   50 Wilcoxon       0.000212  0.691  ***
+LSTM                 LSTM_wo_sum          deberta    Binary_Price    AUC            0.5471   0.5585   50 Wilcoxon       0.091306  0.405   ns
+LSTM                 LSTM_wo_sum          deberta    Binary_Price    Accuracy       0.5714   0.5823   50 Wilcoxon       0.247193  0.435   ns
+LSTM                 LSTM_wo_sum          deberta    Binary_Price    F1-Score       0.5344   0.5526   50 Wilcoxon       0.154303  0.429   ns
+LSTM                 LSTM_wo_sum          deberta    Binary_Price    Precision      0.6165   0.6096   50 Wilcoxon       0.716093  0.522   ns
+LSTM                 LSTM_wo_sum          deberta    Binary_Price    Recall         0.5714   0.5823   50 Wilcoxon       0.247193  0.435   ns
+LSTM                 LSTM_wo_sum          deberta    Delta_Price     CORR           0.0949   0.0899   50 Wilcoxon       0.342283  0.554   ns
+LSTM                 LSTM_wo_sum          deberta    Delta_Price     MAE            6.2092   6.1210   50 Wilcoxon       0.135498  0.532   ns
+LSTM                 LSTM_wo_sum          deberta    Delta_Price     MAPE           7.0767   6.9013   40 Wilcoxon       0.114966  0.538   ns
+LSTM                 LSTM_wo_sum          deberta    Delta_Price     RMSE           8.0604   7.9863   50 Wilcoxon       0.118485  0.531   ns
+LSTM                 LSTM_wo_sum          deberta    Delta_Price     RSE            1.4907   1.4722   50 Wilcoxon       0.043975  0.531    *
+LSTM                 LSTM_wo_sum          deberta    Factor_Price    CORR           0.1128   0.1216   50 Wilcoxon       0.103166  0.451   ns
+LSTM                 LSTM_wo_sum          deberta    Factor_Price    MAE            0.0330   0.0329   50 Wilcoxon       0.931384  0.507   ns
+LSTM                 LSTM_wo_sum          deberta    Factor_Price    MAPE           0.0331   0.0331   50 Wilcoxon       0.901018  0.509   ns
+LSTM                 LSTM_wo_sum          deberta    Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.961848  0.506   ns
+LSTM                 LSTM_wo_sum          deberta    Factor_Price    RMSE           0.0385   0.0385   50 Wilcoxon       0.893447  0.508   ns
+LSTM                 LSTM_wo_sum          deberta    Factor_Price    RSE            2.0984   2.0987   50 Wilcoxon       0.893447  0.508   ns
+LSTM                 LSTM_wo_sum          deberta    Float_Price     CORR           0.8529   0.8620   50 Wilcoxon       0.000049  0.441  ***
+LSTM                 LSTM_wo_sum          deberta    Float_Price     MAE           16.7735  14.7550   50 Wilcoxon       0.000014  0.577  ***
+LSTM                 LSTM_wo_sum          deberta    Float_Price     MAPE           0.0522   0.0462   50 Wilcoxon       0.000008  0.649  ***
+LSTM                 LSTM_wo_sum          deberta    Float_Price     MSLE           0.0040   0.0032   50 Wilcoxon       0.000028  0.644  ***
+LSTM                 LSTM_wo_sum          deberta    Float_Price     RMSE          19.1100  17.0715   50 Wilcoxon       0.000014  0.568  ***
+LSTM                 LSTM_wo_sum          deberta    Float_Price     RSE            0.7561   0.6685   50 Wilcoxon       0.000012  0.596  ***
+LSTM                 LSTM_wo_sum          finbert    Binary_Price    AUC            0.5619   0.5287   50 Wilcoxon       0.006131  0.647   **
+LSTM                 LSTM_wo_sum          finbert    Binary_Price    Accuracy       0.5799   0.5635   50 Wilcoxon       0.130665  0.576   ns
+LSTM                 LSTM_wo_sum          finbert    Binary_Price    F1-Score       0.5642   0.5363   50 Wilcoxon       0.030486  0.634    *
+LSTM                 LSTM_wo_sum          finbert    Binary_Price    Precision      0.6014   0.5836   50 Wilcoxon       0.069302  0.612   ns
+LSTM                 LSTM_wo_sum          finbert    Binary_Price    Recall         0.5799   0.5635   50 Wilcoxon       0.130665  0.576   ns
+LSTM                 LSTM_wo_sum          finbert    Delta_Price     CORR           0.1629   0.1513   50 Wilcoxon       0.901018  0.523   ns
+LSTM                 LSTM_wo_sum          finbert    Delta_Price     MAE            6.1385   6.0130   50 Wilcoxon       0.099086  0.543   ns
+LSTM                 LSTM_wo_sum          finbert    Delta_Price     MAPE           6.9519   6.7386   40 Wilcoxon       0.149902  0.522   ns
+LSTM                 LSTM_wo_sum          finbert    Delta_Price     RMSE           7.9943   7.8873   50 Wilcoxon       0.135498  0.515   ns
+LSTM                 LSTM_wo_sum          finbert    Delta_Price     RSE            1.4731   1.4542   50 Wilcoxon       0.143333  0.515   ns
+LSTM                 LSTM_wo_sum          finbert    Factor_Price    CORR           0.1697   0.1759   50 Wilcoxon       0.067804  0.408   ns
+LSTM                 LSTM_wo_sum          finbert    Factor_Price    MAE            0.0332   0.0330   50 Wilcoxon       0.673634  0.523   ns
+LSTM                 LSTM_wo_sum          finbert    Factor_Price    MAPE           0.0334   0.0332   50 Wilcoxon       0.694746  0.522   ns
+LSTM                 LSTM_wo_sum          finbert    Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.666652  0.508   ns
+LSTM                 LSTM_wo_sum          finbert    Factor_Price    RMSE           0.0388   0.0386   50 Wilcoxon       0.565578  0.508   ns
+LSTM                 LSTM_wo_sum          finbert    Factor_Price    RSE            2.1162   2.1108   50 Wilcoxon       0.969474  0.508   ns
+LSTM                 LSTM_wo_sum          finbert    Float_Price     CORR           0.8762   0.8887   50 Wilcoxon       0.000000  0.372  ***
+LSTM                 LSTM_wo_sum          finbert    Float_Price     MAE           20.8939  18.7627   50 Wilcoxon       0.003205  0.584   **
+LSTM                 LSTM_wo_sum          finbert    Float_Price     MAPE           0.0704   0.0633   50 Wilcoxon       0.002996  0.590   **
+LSTM                 LSTM_wo_sum          finbert    Float_Price     MSLE           0.0078   0.0064   50 Wilcoxon       0.002276  0.601   **
+LSTM                 LSTM_wo_sum          finbert    Float_Price     RMSE          23.6901  21.5101   50 Wilcoxon       0.002705  0.578   **
+LSTM                 LSTM_wo_sum          finbert    Float_Price     RSE            0.9919   0.8948   50 Wilcoxon       0.001655  0.597   **
+LSTM                 LSTM_wo_sum          lr         Binary_Price    AUC            0.5587   0.5392   50 Wilcoxon       0.087601  0.595   ns
+LSTM                 LSTM_wo_sum          lr         Binary_Price    Accuracy       0.5761   0.5645   50 Wilcoxon       0.175454  0.587   ns
+LSTM                 LSTM_wo_sum          lr         Binary_Price    F1-Score       0.5518   0.5378   50 Wilcoxon       0.313666  0.585   ns
+LSTM                 LSTM_wo_sum          lr         Binary_Price    Precision      0.5983   0.5849   50 Wilcoxon       0.222315  0.570   ns
+LSTM                 LSTM_wo_sum          lr         Binary_Price    Recall         0.5761   0.5645   50 Wilcoxon       0.175454  0.587   ns
+LSTM                 LSTM_wo_sum          lr         Delta_Price     CORR           0.0882   0.0867   50 Wilcoxon       0.539900  0.512   ns
+LSTM                 LSTM_wo_sum          lr         Delta_Price     MAE            6.0400   6.2258   50 Wilcoxon       0.000114  0.445  ***
+LSTM                 LSTM_wo_sum          lr         Delta_Price     MAPE           6.7013   7.1615   40 Wilcoxon       0.000021  0.446  ***
+LSTM                 LSTM_wo_sum          lr         Delta_Price     RMSE           7.9214   8.0713   50 Wilcoxon       0.001655  0.468   **
+LSTM                 LSTM_wo_sum          lr         Delta_Price     RSE            1.4522   1.4932   50 Wilcoxon       0.000019  0.468  ***
+LSTM                 LSTM_wo_sum          lr         Factor_Price    CORR           0.1045   0.1022   50 Wilcoxon       0.454788  0.517   ns
+LSTM                 LSTM_wo_sum          lr         Factor_Price    MAE            0.0332   0.0335   50 Wilcoxon       0.744896  0.474   ns
+LSTM                 LSTM_wo_sum          lr         Factor_Price    MAPE           0.0334   0.0337   50 Wilcoxon       0.730448  0.474   ns
+LSTM                 LSTM_wo_sum          lr         Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.708952  0.481   ns
+LSTM                 LSTM_wo_sum          lr         Factor_Price    RMSE           0.0387   0.0390   50 Wilcoxon       0.659698  0.482   ns
+LSTM                 LSTM_wo_sum          lr         Factor_Price    RSE            2.1117   2.1311   50 Wilcoxon       0.666652  0.482   ns
+LSTM                 LSTM_wo_sum          lr         Float_Price     CORR           0.8871   0.8876   50 Wilcoxon       0.961848  0.489   ns
+LSTM                 LSTM_wo_sum          lr         Float_Price     MAE           14.4949  13.8731   50 Wilcoxon       0.282293  0.534   ns
+LSTM                 LSTM_wo_sum          lr         Float_Price     MAPE           0.0464   0.0443   50 Wilcoxon       0.229748  0.562   ns
+LSTM                 LSTM_wo_sum          lr         Float_Price     MSLE           0.0032   0.0029   50 Wilcoxon       0.207960  0.566   ns
+LSTM                 LSTM_wo_sum          lr         Float_Price     RMSE          17.1301  16.4976   50 Wilcoxon       0.261209  0.535   ns
+LSTM                 LSTM_wo_sum          lr         Float_Price     RSE            0.7006   0.6702   50 Wilcoxon       0.162932  0.550   ns
+LSTM                 LSTM_wo_sum          rf         Binary_Price    AUC            0.5493   0.5525   50 Wilcoxon       0.818370  0.452   ns
+LSTM                 LSTM_wo_sum          rf         Binary_Price    Accuracy       0.5666   0.5737   50 Wilcoxon       0.270144  0.440   ns
+LSTM                 LSTM_wo_sum          rf         Binary_Price    F1-Score       0.5392   0.5488   50 Wilcoxon       0.398855  0.431   ns
+LSTM                 LSTM_wo_sum          rf         Binary_Price    Precision      0.6032   0.6036   50 Wilcoxon       0.766733  0.476   ns
+LSTM                 LSTM_wo_sum          rf         Binary_Price    Recall         0.5666   0.5737   50 Wilcoxon       0.270147  0.440   ns
+LSTM                 LSTM_wo_sum          rf         Delta_Price     CORR           0.0582   0.0527   50 Wilcoxon       0.241220  0.517   ns
+LSTM                 LSTM_wo_sum          rf         Delta_Price     MAE            6.0888   6.0992   50 Wilcoxon       0.916186  0.499   ns
+LSTM                 LSTM_wo_sum          rf         Delta_Price     MAPE           6.7763   6.8227   40 Wilcoxon       0.805727  0.494   ns
+LSTM                 LSTM_wo_sum          rf         Delta_Price     RMSE           7.9703   7.9795   50 Wilcoxon       0.788753  0.498   ns
+LSTM                 LSTM_wo_sum          rf         Delta_Price     RSE            1.4630   1.4701   50 Wilcoxon       0.652772  0.501   ns
+LSTM                 LSTM_wo_sum          rf         Factor_Price    CORR           0.0701   0.0677   50 Wilcoxon       0.605141  0.510   ns
+LSTM                 LSTM_wo_sum          rf         Factor_Price    MAE            0.0335   0.0330   50 Wilcoxon       0.019588  0.529    *
+LSTM                 LSTM_wo_sum          rf         Factor_Price    MAPE           0.0337   0.0332   50 Wilcoxon       0.018558  0.527    *
+LSTM                 LSTM_wo_sum          rf         Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.021224  0.518    *
+LSTM                 LSTM_wo_sum          rf         Factor_Price    RMSE           0.0391   0.0386   50 Wilcoxon       0.027545  0.518    *
+LSTM                 LSTM_wo_sum          rf         Factor_Price    RSE            2.1355   2.1062   50 Wilcoxon       0.025500  0.514    *
+LSTM                 LSTM_wo_sum          rf         Float_Price     CORR           0.8847   0.8845   50 Wilcoxon       0.938992  0.500   ns
+LSTM                 LSTM_wo_sum          rf         Float_Price     MAE           13.6298  13.5342   50 Wilcoxon       0.848244  0.502   ns
+LSTM                 LSTM_wo_sum          rf         Float_Price     MAPE           0.0431   0.0427   50 Wilcoxon       0.848244  0.513   ns
+LSTM                 LSTM_wo_sum          rf         Float_Price     MSLE           0.0029   0.0028   50 Wilcoxon       0.752153  0.512   ns
+LSTM                 LSTM_wo_sum          rf         Float_Price     RMSE          16.4403  16.3635   50 Wilcoxon       0.908598  0.502   ns
+LSTM                 LSTM_wo_sum          rf         Float_Price     RSE            0.6561   0.6510   50 Wilcoxon       0.992367  0.500   ns
+LSTM                 LSTM_wo_sum          roberta    Binary_Price    AUC            0.5642   0.5428   50 Wilcoxon       0.107376  0.566   ns
+LSTM                 LSTM_wo_sum          roberta    Binary_Price    Accuracy       0.5822   0.5662   50 Wilcoxon       0.115041  0.576   ns
+LSTM                 LSTM_wo_sum          roberta    Binary_Price    F1-Score       0.5606   0.5298   50 Wilcoxon       0.080548  0.575   ns
+LSTM                 LSTM_wo_sum          roberta    Binary_Price    Precision      0.6103   0.6078   50 Wilcoxon       0.625368  0.498   ns
+LSTM                 LSTM_wo_sum          roberta    Binary_Price    Recall         0.5822   0.5662   50 Wilcoxon       0.115041  0.576   ns
+LSTM                 LSTM_wo_sum          roberta    Delta_Price     CORR           0.0736   0.0827   50 Wilcoxon       0.165887  0.445   ns
+LSTM                 LSTM_wo_sum          roberta    Delta_Price     MAE            6.2248   6.2649   50 Wilcoxon       0.415192  0.480   ns
+LSTM                 LSTM_wo_sum          roberta    Delta_Price     MAPE           7.0408   7.1905   40 Wilcoxon       0.201593  0.471   ns
+LSTM                 LSTM_wo_sum          roberta    Delta_Price     RMSE           8.0954   8.1239   50 Wilcoxon       0.737661  0.495   ns
+LSTM                 LSTM_wo_sum          roberta    Delta_Price     RSE            1.4923   1.4995   50 Wilcoxon       0.508630  0.495   ns
+LSTM                 LSTM_wo_sum          roberta    Factor_Price    CORR           0.0959   0.1186   50 Wilcoxon       0.000186  0.406  ***
+LSTM                 LSTM_wo_sum          roberta    Factor_Price    MAE            0.0343   0.0334   50 Wilcoxon       0.001282  0.553   **
+LSTM                 LSTM_wo_sum          roberta    Factor_Price    MAPE           0.0345   0.0336   50 Wilcoxon       0.001191  0.550   **
+LSTM                 LSTM_wo_sum          roberta    Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.000987  0.542  ***
+LSTM                 LSTM_wo_sum          roberta    Factor_Price    RMSE           0.0399   0.0390   50 Wilcoxon       0.001380  0.542   **
+LSTM                 LSTM_wo_sum          roberta    Factor_Price    RSE            2.1799   2.1241   50 Wilcoxon       0.000469  0.534  ***
+LSTM                 LSTM_wo_sum          roberta    Float_Price     CORR           0.8788   0.8879   50 Wilcoxon       0.000000  0.404  ***
+LSTM                 LSTM_wo_sum          roberta    Float_Price     MAE           14.8600  13.4677   50 Wilcoxon       0.018061  0.542    *
+LSTM                 LSTM_wo_sum          roberta    Float_Price     MAPE           0.0463   0.0427   50 Wilcoxon       0.030486  0.582    *
+LSTM                 LSTM_wo_sum          roberta    Float_Price     MSLE           0.0034   0.0030   50 Wilcoxon       0.041932  0.579    *
+LSTM                 LSTM_wo_sum          roberta    Float_Price     RMSE          17.8672  16.4567   50 Wilcoxon       0.020666  0.531    *
+LSTM                 LSTM_wo_sum          roberta    Float_Price     RSE            0.6867   0.6335   50 Wilcoxon       0.012568  0.581    *
+LSTM                 LSTM_wo_sum          svm        Binary_Price    AUC            0.5530   0.5590   50 Wilcoxon       0.514809  0.472   ns
+LSTM                 LSTM_wo_sum          svm        Binary_Price    Accuracy       0.5720   0.5686   50 Wilcoxon       0.643452  0.529   ns
+LSTM                 LSTM_wo_sum          svm        Binary_Price    F1-Score       0.5541   0.5414   50 Wilcoxon       0.332567  0.543   ns
+LSTM                 LSTM_wo_sum          svm        Binary_Price    Precision      0.5955   0.6127   50 Wilcoxon       0.020666  0.400    *
+LSTM                 LSTM_wo_sum          svm        Binary_Price    Recall         0.5720   0.5686   50 Wilcoxon       0.643452  0.529   ns
+LSTM                 LSTM_wo_sum          svm        Delta_Price     CORR           0.0493   0.0413   50 Wilcoxon       0.032862  0.532    *
+LSTM                 LSTM_wo_sum          svm        Delta_Price     MAE            6.0972   6.2318   50 Wilcoxon       0.018558  0.459    *
+LSTM                 LSTM_wo_sum          svm        Delta_Price     MAPE           6.7960   7.1690   40 Wilcoxon       0.002277  0.446   **
+LSTM                 LSTM_wo_sum          svm        Delta_Price     RMSE           7.9752   8.0836   50 Wilcoxon       0.047194  0.474    *
+LSTM                 LSTM_wo_sum          svm        Delta_Price     RSE            1.4642   1.4956   50 Wilcoxon       0.013305  0.476    *
+LSTM                 LSTM_wo_sum          svm        Factor_Price    CORR           0.0560   0.0509   50 Wilcoxon       0.237353  0.527   ns
+LSTM                 LSTM_wo_sum          svm        Factor_Price    MAE            0.0330   0.0333   50 Wilcoxon       0.552667  0.481   ns
+LSTM                 LSTM_wo_sum          svm        Factor_Price    MAPE           0.0332   0.0335   50 Wilcoxon       0.521025  0.483   ns
+LSTM                 LSTM_wo_sum          svm        Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.618594  0.493   ns
+LSTM                 LSTM_wo_sum          svm        Factor_Price    RMSE           0.0386   0.0389   50 Wilcoxon       0.618594  0.493   ns
+LSTM                 LSTM_wo_sum          svm        Factor_Price    RSE            2.1033   2.1221   50 Wilcoxon       0.652772  0.495   ns
+LSTM                 LSTM_wo_sum          svm        Float_Price     CORR           0.8835   0.8850   50 Wilcoxon       0.154303  0.484   ns
+LSTM                 LSTM_wo_sum          svm        Float_Price     MAE           14.2921  13.3851   50 Wilcoxon       0.003099  0.542   **
+LSTM                 LSTM_wo_sum          svm        Float_Price     MAPE           0.0449   0.0420   50 Wilcoxon       0.001655  0.602   **
+LSTM                 LSTM_wo_sum          svm        Float_Price     MSLE           0.0031   0.0028   50 Wilcoxon       0.002705  0.580   **
+LSTM                 LSTM_wo_sum          svm        Float_Price     RMSE          17.1107  16.2289   50 Wilcoxon       0.007844  0.539   **
+LSTM                 LSTM_wo_sum          svm        Float_Price     RSE            0.6817   0.6417   50 Wilcoxon       0.005072  0.562   **
+LSTM                 LSTM_wo_majority     deberta    Binary_Price    AUC            0.5471   0.5403   50 Wilcoxon       0.460610  0.532   ns
+LSTM                 LSTM_wo_majority     deberta    Binary_Price    Accuracy       0.5714   0.5714   50 Wilcoxon       1.000000  0.505   ns
+LSTM                 LSTM_wo_majority     deberta    Binary_Price    F1-Score       0.5344   0.5456   50 Wilcoxon       0.437568  0.499   ns
+LSTM                 LSTM_wo_majority     deberta    Binary_Price    Precision      0.6165   0.5999   50 Wilcoxon       0.160017  0.598   ns
+LSTM                 LSTM_wo_majority     deberta    Binary_Price    Recall         0.5714   0.5714   50 Wilcoxon       1.000000  0.505   ns
+LSTM                 LSTM_wo_majority     deberta    Delta_Price     CORR           0.0949   0.0963   50 Wilcoxon       0.508630  0.495   ns
+LSTM                 LSTM_wo_majority     deberta    Delta_Price     MAE            6.2092   6.1664   50 Wilcoxon       0.870794  0.514   ns
+LSTM                 LSTM_wo_majority     deberta    Delta_Price     MAPE           7.0767   7.0078   40 Wilcoxon       0.847156  0.515   ns
+LSTM                 LSTM_wo_majority     deberta    Delta_Price     RMSE           8.0604   8.0340   50 Wilcoxon       0.810940  0.512   ns
+LSTM                 LSTM_wo_majority     deberta    Delta_Price     RSE            1.4907   1.4824   50 Wilcoxon       0.870794  0.512   ns
+LSTM                 LSTM_wo_majority     deberta    Factor_Price    CORR           0.1128   0.1260   50 Wilcoxon       0.078858  0.436   ns
+LSTM                 LSTM_wo_majority     deberta    Factor_Price    MAE            0.0330   0.0330   50 Wilcoxon       0.961848  0.499   ns
+LSTM                 LSTM_wo_majority     deberta    Factor_Price    MAPE           0.0331   0.0331   50 Wilcoxon       0.969474  0.498   ns
+LSTM                 LSTM_wo_majority     deberta    Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.639009  0.496   ns
+LSTM                 LSTM_wo_majority     deberta    Factor_Price    RMSE           0.0385   0.0386   50 Wilcoxon       0.752153  0.497   ns
+LSTM                 LSTM_wo_majority     deberta    Factor_Price    RSE            2.0984   2.1028   50 Wilcoxon       0.565578  0.495   ns
+LSTM                 LSTM_wo_majority     deberta    Float_Price     CORR           0.8529   0.8784   50 Wilcoxon       0.000004  0.418  ***
+LSTM                 LSTM_wo_majority     deberta    Float_Price     MAE           16.7735  14.4564   50 Wilcoxon       0.000001  0.585  ***
+LSTM                 LSTM_wo_majority     deberta    Float_Price     MAPE           0.0522   0.0455   50 Wilcoxon       0.000002  0.660  ***
+LSTM                 LSTM_wo_majority     deberta    Float_Price     MSLE           0.0040   0.0031   50 Wilcoxon       0.000008  0.646  ***
+LSTM                 LSTM_wo_majority     deberta    Float_Price     RMSE          19.1100  17.1773   50 Wilcoxon       0.000049  0.562  ***
+LSTM                 LSTM_wo_majority     deberta    Float_Price     RSE            0.7561   0.6766   50 Wilcoxon       0.000038  0.586  ***
+LSTM                 LSTM_wo_majority     finbert    Binary_Price    AUC            0.5619   0.5362   50 Wilcoxon       0.066332  0.592   ns
+LSTM                 LSTM_wo_majority     finbert    Binary_Price    Accuracy       0.5799   0.5703   50 Wilcoxon       0.374869  0.542   ns
+LSTM                 LSTM_wo_majority     finbert    Binary_Price    F1-Score       0.5642   0.5441   50 Wilcoxon       0.291035  0.571   ns
+LSTM                 LSTM_wo_majority     finbert    Binary_Price    Precision      0.6014   0.5917   50 Wilcoxon       0.398855  0.538   ns
+LSTM                 LSTM_wo_majority     finbert    Binary_Price    Recall         0.5799   0.5703   50 Wilcoxon       0.374869  0.542   ns
+LSTM                 LSTM_wo_majority     finbert    Delta_Price     CORR           0.1629   0.1375   50 Wilcoxon       0.010880  0.585    *
+LSTM                 LSTM_wo_majority     finbert    Delta_Price     MAE            6.1385   6.1687   50 Wilcoxon       0.362243  0.490   ns
+LSTM                 LSTM_wo_majority     finbert    Delta_Price     MAPE           6.9519   7.0151   40 Wilcoxon       0.553700  0.489   ns
+LSTM                 LSTM_wo_majority     finbert    Delta_Price     RMSE           7.9943   8.0302   50 Wilcoxon       0.382904  0.490   ns
+LSTM                 LSTM_wo_majority     finbert    Delta_Price     RSE            1.4731   1.4820   50 Wilcoxon       0.257124  0.490   ns
+LSTM                 LSTM_wo_majority     finbert    Factor_Price    CORR           0.1697   0.1552   50 Wilcoxon       0.673634  0.567   ns
+LSTM                 LSTM_wo_majority     finbert    Factor_Price    MAE            0.0332   0.0337   50 Wilcoxon       0.143333  0.476   ns
+LSTM                 LSTM_wo_majority     finbert    Factor_Price    MAPE           0.0334   0.0339   50 Wilcoxon       0.140684  0.480   ns
+LSTM                 LSTM_wo_majority     finbert    Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.148742  0.481   ns
+LSTM                 LSTM_wo_majority     finbert    Factor_Price    RMSE           0.0388   0.0392   50 Wilcoxon       0.127993  0.481   ns
+LSTM                 LSTM_wo_majority     finbert    Factor_Price    RSE            2.1162   2.1389   50 Wilcoxon       0.135498  0.485   ns
+LSTM                 LSTM_wo_majority     finbert    Float_Price     CORR           0.8762   0.8839   50 Wilcoxon       0.000114  0.431  ***
+LSTM                 LSTM_wo_majority     finbert    Float_Price     MAE           20.8939  15.6369   50 Wilcoxon       0.000000  0.691  ***
+LSTM                 LSTM_wo_majority     finbert    Float_Price     MAPE           0.0704   0.0497   50 Wilcoxon       0.000000  0.735  ***
+LSTM                 LSTM_wo_majority     finbert    Float_Price     MSLE           0.0078   0.0037   50 Wilcoxon       0.000000  0.727  ***
+LSTM                 LSTM_wo_majority     finbert    Float_Price     RMSE          23.6901  18.4597   50 Wilcoxon       0.000000  0.671  ***
+LSTM                 LSTM_wo_majority     finbert    Float_Price     RSE            0.9919   0.7429   50 Wilcoxon       0.000000  0.733  ***
+LSTM                 LSTM_wo_majority     lr         Binary_Price    AUC            0.5587   0.5590   50 Wilcoxon       0.788753  0.475   ns
+LSTM                 LSTM_wo_majority     lr         Binary_Price    Accuracy       0.5761   0.5814   50 Wilcoxon       0.206877  0.417   ns
+LSTM                 LSTM_wo_majority     lr         Binary_Price    F1-Score       0.5518   0.5573   50 Wilcoxon       0.449007  0.430   ns
+LSTM                 LSTM_wo_majority     lr         Binary_Price    Precision      0.5983   0.5982   50 Wilcoxon       0.893447  0.512   ns
+LSTM                 LSTM_wo_majority     lr         Binary_Price    Recall         0.5761   0.5814   50 Wilcoxon       0.206877  0.417   ns
+LSTM                 LSTM_wo_majority     lr         Delta_Price     CORR           0.0882   0.1083   50 Wilcoxon       0.080548  0.438   ns
+LSTM                 LSTM_wo_majority     lr         Delta_Price     MAE            6.0400   6.1286   50 Wilcoxon       0.011201  0.470    *
+LSTM                 LSTM_wo_majority     lr         Delta_Price     MAPE           6.7013   6.9352   40 Wilcoxon       0.010197  0.478    *
+LSTM                 LSTM_wo_majority     lr         Delta_Price     RMSE           7.9214   8.0061   50 Wilcoxon       0.019588  0.482    *
+LSTM                 LSTM_wo_majority     lr         Delta_Price     RSE            1.4522   1.4717   50 Wilcoxon       0.003544  0.480   **
+LSTM                 LSTM_wo_majority     lr         Factor_Price    CORR           0.1045   0.1444   50 Wilcoxon       0.000621  0.338  ***
+LSTM                 LSTM_wo_majority     lr         Factor_Price    MAE            0.0332   0.0328   50 Wilcoxon       0.265338  0.506   ns
+LSTM                 LSTM_wo_majority     lr         Factor_Price    MAPE           0.0334   0.0330   50 Wilcoxon       0.249085  0.506   ns
+LSTM                 LSTM_wo_majority     lr         Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.398855  0.508   ns
+LSTM                 LSTM_wo_majority     lr         Factor_Price    RMSE           0.0387   0.0384   50 Wilcoxon       0.393495  0.510   ns
+LSTM                 LSTM_wo_majority     lr         Factor_Price    RSE            2.1117   2.0929   50 Wilcoxon       0.404258  0.500   ns
+LSTM                 LSTM_wo_majority     lr         Float_Price     CORR           0.8871   0.8964   50 Wilcoxon       0.000003  0.427  ***
+LSTM                 LSTM_wo_majority     lr         Float_Price     MAE           14.4949  13.9322   50 Wilcoxon       0.323028  0.535   ns
+LSTM                 LSTM_wo_majority     lr         Float_Price     MAPE           0.0464   0.0443   50 Wilcoxon       0.304481  0.559   ns
+LSTM                 LSTM_wo_majority     lr         Float_Price     MSLE           0.0032   0.0030   50 Wilcoxon       0.437568  0.545   ns
+LSTM                 LSTM_wo_majority     lr         Float_Price     RMSE          17.1301  16.6901   50 Wilcoxon       0.431911  0.529   ns
+LSTM                 LSTM_wo_majority     lr         Float_Price     RSE            0.7006   0.6666   50 Wilcoxon       0.347207  0.552   ns
+LSTM                 LSTM_wo_majority     rf         Binary_Price    AUC            0.5493   0.5432   50 Wilcoxon       0.454788  0.529   ns
+LSTM                 LSTM_wo_majority     rf         Binary_Price    Accuracy       0.5666   0.5757   50 Wilcoxon       0.145560  0.412   ns
+LSTM                 LSTM_wo_majority     rf         Binary_Price    F1-Score       0.5392   0.5494   50 Wilcoxon       0.241220  0.419   ns
+LSTM                 LSTM_wo_majority     rf         Binary_Price    Precision      0.6032   0.5993   50 Wilcoxon       0.744896  0.499   ns
+LSTM                 LSTM_wo_majority     rf         Binary_Price    Recall         0.5666   0.5757   50 Wilcoxon       0.145560  0.412   ns
+LSTM                 LSTM_wo_majority     rf         Delta_Price     CORR           0.0582   0.1010   50 Wilcoxon       0.000082  0.335  ***
+LSTM                 LSTM_wo_majority     rf         Delta_Price     MAE            6.0888   6.1177   50 Wilcoxon       0.502490  0.493   ns
+LSTM                 LSTM_wo_majority     rf         Delta_Price     MAPE           6.7763   6.9177   40 Wilcoxon       0.201593  0.487   ns
+LSTM                 LSTM_wo_majority     rf         Delta_Price     RMSE           7.9703   7.9968   50 Wilcoxon       0.618594  0.500   ns
+LSTM                 LSTM_wo_majority     rf         Delta_Price     RSE            1.4630   1.4688   50 Wilcoxon       0.496389  0.500   ns
+LSTM                 LSTM_wo_majority     rf         Factor_Price    CORR           0.0701   0.1373   50 Wilcoxon       0.000000  0.276  ***
+LSTM                 LSTM_wo_majority     rf         Factor_Price    MAE            0.0335   0.0328   50 Wilcoxon       0.012932  0.555    *
+LSTM                 LSTM_wo_majority     rf         Factor_Price    MAPE           0.0337   0.0329   50 Wilcoxon       0.013687  0.549    *
+LSTM                 LSTM_wo_majority     rf         Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.010567  0.536    *
+LSTM                 LSTM_wo_majority     rf         Factor_Price    RMSE           0.0391   0.0384   50 Wilcoxon       0.022378  0.536    *
+LSTM                 LSTM_wo_majority     rf         Factor_Price    RSE            2.1355   2.0915   50 Wilcoxon       0.009964  0.532   **
+LSTM                 LSTM_wo_majority     rf         Float_Price     CORR           0.8847   0.8945   50 Wilcoxon       0.000000  0.434  ***
+LSTM                 LSTM_wo_majority     rf         Float_Price     MAE           13.6298  14.4413   50 Wilcoxon       0.605141  0.478   ns
+LSTM                 LSTM_wo_majority     rf         Float_Price     MAPE           0.0431   0.0455   50 Wilcoxon       0.611851  0.453   ns
+LSTM                 LSTM_wo_majority     rf         Float_Price     MSLE           0.0029   0.0032   50 Wilcoxon       0.618594  0.461   ns
+LSTM                 LSTM_wo_majority     rf         Float_Price     RMSE          16.4403  17.3350   50 Wilcoxon       0.521025  0.478   ns
+LSTM                 LSTM_wo_majority     rf         Float_Price     RSE            0.6561   0.6889   50 Wilcoxon       0.559105  0.464   ns
+LSTM                 LSTM_wo_majority     roberta    Binary_Price    AUC            0.5642   0.5432   50 Wilcoxon       0.012932  0.652    *
+LSTM                 LSTM_wo_majority     roberta    Binary_Price    Accuracy       0.5822   0.5684   50 Wilcoxon       0.109393  0.603   ns
+LSTM                 LSTM_wo_majority     roberta    Binary_Price    F1-Score       0.5606   0.5450   50 Wilcoxon       0.130459  0.593   ns
+LSTM                 LSTM_wo_majority     roberta    Binary_Price    Precision      0.6103   0.5931   50 Wilcoxon       0.043975  0.605    *
+LSTM                 LSTM_wo_majority     roberta    Binary_Price    Recall         0.5822   0.5684   50 Wilcoxon       0.109393  0.603   ns
+LSTM                 LSTM_wo_majority     roberta    Delta_Price     CORR           0.0736   0.0617   50 Wilcoxon       0.103166  0.558   ns
+LSTM                 LSTM_wo_majority     roberta    Delta_Price     MAE            6.2248   6.2232   50 Wilcoxon       0.618594  0.497   ns
+LSTM                 LSTM_wo_majority     roberta    Delta_Price     MAPE           7.0408   7.1119   40 Wilcoxon       0.899515  0.496   ns
+LSTM                 LSTM_wo_majority     roberta    Delta_Price     RMSE           8.0954   8.0889   50 Wilcoxon       0.546265  0.506   ns
+LSTM                 LSTM_wo_majority     roberta    Delta_Price     RSE            1.4923   1.4945   50 Wilcoxon       0.502490  0.506   ns
+LSTM                 LSTM_wo_majority     roberta    Factor_Price    CORR           0.0959   0.0996   50 Wilcoxon       0.825816  0.492   ns
+LSTM                 LSTM_wo_majority     roberta    Factor_Price    MAE            0.0343   0.0334   50 Wilcoxon       0.000551  0.556  ***
+LSTM                 LSTM_wo_majority     roberta    Factor_Price    MAPE           0.0345   0.0336   50 Wilcoxon       0.000451  0.550  ***
+LSTM                 LSTM_wo_majority     roberta    Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.000433  0.542  ***
+LSTM                 LSTM_wo_majority     roberta    Factor_Price    RMSE           0.0399   0.0390   50 Wilcoxon       0.000785  0.542  ***
+LSTM                 LSTM_wo_majority     roberta    Factor_Price    RSE            2.1799   2.1277   50 Wilcoxon       0.000529  0.535  ***
+LSTM                 LSTM_wo_majority     roberta    Float_Price     CORR           0.8788   0.8855   50 Wilcoxon       0.014079  0.468    *
+LSTM                 LSTM_wo_majority     roberta    Float_Price     MAE           14.8600  13.5495   50 Wilcoxon       0.036270  0.542    *
+LSTM                 LSTM_wo_majority     roberta    Float_Price     MAPE           0.0463   0.0427   50 Wilcoxon       0.046100  0.593    *
+LSTM                 LSTM_wo_majority     roberta    Float_Price     MSLE           0.0034   0.0029   50 Wilcoxon       0.021224  0.593    *
+LSTM                 LSTM_wo_majority     roberta    Float_Price     RMSE          17.8672  16.6136   50 Wilcoxon       0.040940  0.538    *
+LSTM                 LSTM_wo_majority     roberta    Float_Price     RSE            0.6867   0.6593   50 Wilcoxon       0.157140  0.558   ns
+LSTM                 LSTM_wo_majority     svm        Binary_Price    AUC            0.5530   0.5617   50 Wilcoxon       0.332567  0.452   ns
+LSTM                 LSTM_wo_majority     svm        Binary_Price    Accuracy       0.5720   0.5808   50 Wilcoxon       0.132852  0.423   ns
+LSTM                 LSTM_wo_majority     svm        Binary_Price    F1-Score       0.5541   0.5556   50 Wilcoxon       0.404258  0.460   ns
+LSTM                 LSTM_wo_majority     svm        Binary_Price    Precision      0.5955   0.6054   50 Wilcoxon       0.332567  0.445   ns
+LSTM                 LSTM_wo_majority     svm        Binary_Price    Recall         0.5720   0.5808   50 Wilcoxon       0.132852  0.423   ns
+LSTM                 LSTM_wo_majority     svm        Delta_Price     CORR           0.0493   0.1039   50 Wilcoxon       0.000000  0.277  ***
+LSTM                 LSTM_wo_majority     svm        Delta_Price     MAE            6.0972   6.1308   50 Wilcoxon       0.833278  0.491   ns
+LSTM                 LSTM_wo_majority     svm        Delta_Price     MAPE           6.7960   6.9480   40 Wilcoxon       0.404938  0.487   ns
+LSTM                 LSTM_wo_majority     svm        Delta_Price     RMSE           7.9752   8.0072   50 Wilcoxon       0.737661  0.496   ns
+LSTM                 LSTM_wo_majority     svm        Delta_Price     RSE            1.4642   1.4710   50 Wilcoxon       0.730448  0.497   ns
+LSTM                 LSTM_wo_majority     svm        Factor_Price    CORR           0.0560   0.1442   50 Wilcoxon       0.000000  0.178  ***
+LSTM                 LSTM_wo_majority     svm        Factor_Price    MAE            0.0330   0.0330   50 Wilcoxon       0.723259  0.498   ns
+LSTM                 LSTM_wo_majority     svm        Factor_Price    MAPE           0.0332   0.0332   50 Wilcoxon       0.708952  0.499   ns
+LSTM                 LSTM_wo_majority     svm        Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.625368  0.504   ns
+LSTM                 LSTM_wo_majority     svm        Factor_Price    RMSE           0.0386   0.0386   50 Wilcoxon       0.687682  0.504   ns
+LSTM                 LSTM_wo_majority     svm        Factor_Price    RSE            2.1033   2.1046   50 Wilcoxon       0.737661  0.501   ns
+LSTM                 LSTM_wo_majority     svm        Float_Price     CORR           0.8835   0.8990   50 Wilcoxon       0.000000  0.405  ***
+LSTM                 LSTM_wo_majority     svm        Float_Price     MAE           14.2921  13.7213   50 Wilcoxon       0.286642  0.536   ns
+LSTM                 LSTM_wo_majority     svm        Float_Price     MAPE           0.0449   0.0431   50 Wilcoxon       0.237353  0.579   ns
+LSTM                 LSTM_wo_majority     svm        Float_Price     MSLE           0.0031   0.0029   50 Wilcoxon       0.165887  0.572   ns
+LSTM                 LSTM_wo_majority     svm        Float_Price     RMSE          17.1107  16.5296   50 Wilcoxon       0.291035  0.529   ns
+LSTM                 LSTM_wo_majority     svm        Float_Price     RSE            0.6817   0.6570   50 Wilcoxon       0.269510  0.545   ns
+LSTM                 LSTM_price           deberta    Binary_Price    AUC            0.5471   0.5453   50 Wilcoxon       0.969474  0.488   ns
+LSTM                 LSTM_price           deberta    Binary_Price    Accuracy       0.5714   0.5694   50 Wilcoxon       0.943376  0.505   ns
+LSTM                 LSTM_price           deberta    Binary_Price    F1-Score       0.5344   0.5414   50 Wilcoxon       0.752153  0.468   ns
+LSTM                 LSTM_price           deberta    Binary_Price    Precision      0.6165   0.6009   50 Wilcoxon       0.181255  0.606   ns
+LSTM                 LSTM_price           deberta    Binary_Price    Recall         0.5714   0.5694   50 Wilcoxon       0.943376  0.505   ns
+LSTM                 LSTM_price           deberta    Delta_Price     CORR           0.0949   0.1438   50 Wilcoxon       0.000002  0.227  ***
+LSTM                 LSTM_price           deberta    Delta_Price     MAE            6.2092   6.0629   50 Wilcoxon       0.000008  0.552  ***
+LSTM                 LSTM_price           deberta    Delta_Price     MAPE           7.0767   6.7990   40 Wilcoxon       0.000108  0.552  ***
+LSTM                 LSTM_price           deberta    Delta_Price     RMSE           8.0604   7.9499   50 Wilcoxon       0.000646  0.540  ***
+LSTM                 LSTM_price           deberta    Delta_Price     RSE            1.4907   1.4615   50 Wilcoxon       0.000009  0.540  ***
+LSTM                 LSTM_price           deberta    Factor_Price    CORR           0.1128   0.1537   50 Wilcoxon       0.000000  0.246  ***
+LSTM                 LSTM_price           deberta    Factor_Price    MAE            0.0330   0.0324   50 Wilcoxon       0.093204  0.538   ns
+LSTM                 LSTM_price           deberta    Factor_Price    MAPE           0.0331   0.0326   50 Wilcoxon       0.091306  0.537   ns
+LSTM                 LSTM_price           deberta    Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.095133  0.524   ns
+LSTM                 LSTM_price           deberta    Factor_Price    RMSE           0.0385   0.0381   50 Wilcoxon       0.107376  0.526   ns
+LSTM                 LSTM_price           deberta    Factor_Price    RSE            2.0984   2.0703   50 Wilcoxon       0.075562  0.525   ns
+LSTM                 LSTM_price           deberta    Float_Price     CORR           0.8529   0.9178   50 Wilcoxon       0.000000  0.246  ***
+LSTM                 LSTM_price           deberta    Float_Price     MAE           16.7735  12.0457   50 Wilcoxon       0.000000  0.660  ***
+LSTM                 LSTM_price           deberta    Float_Price     MAPE           0.0522   0.0380   50 Wilcoxon       0.000000  0.781  ***
+LSTM                 LSTM_price           deberta    Float_Price     MSLE           0.0040   0.0023   50 Wilcoxon       0.000000  0.768  ***
+LSTM                 LSTM_price           deberta    Float_Price     RMSE          19.1100  14.7577   50 Wilcoxon       0.000000  0.634  ***
+LSTM                 LSTM_price           deberta    Float_Price     RSE            0.7561   0.5769   50 Wilcoxon       0.000000  0.760  ***
+LSTM                 LSTM_price           finbert    Binary_Price    AUC            0.5619   0.5453   50 Wilcoxon       0.327775  0.551   ns
+LSTM                 LSTM_price           finbert    Binary_Price    Accuracy       0.5799   0.5694   50 Wilcoxon       0.229333  0.558   ns
+LSTM                 LSTM_price           finbert    Binary_Price    F1-Score       0.5642   0.5414   50 Wilcoxon       0.132961  0.559   ns
+LSTM                 LSTM_price           finbert    Binary_Price    Precision      0.6014   0.6009   50 Wilcoxon       0.687682  0.495   ns
+LSTM                 LSTM_price           finbert    Binary_Price    Recall         0.5799   0.5694   50 Wilcoxon       0.229333  0.558   ns
+LSTM                 LSTM_price           finbert    Delta_Price     CORR           0.1629   0.1438   50 Wilcoxon       0.367343  0.585   ns
+LSTM                 LSTM_price           finbert    Delta_Price     MAE            6.1385   6.0629   50 Wilcoxon       0.848244  0.515   ns
+LSTM                 LSTM_price           finbert    Delta_Price     MAPE           6.9519   6.7990   40 Wilcoxon       0.571704  0.502   ns
+LSTM                 LSTM_price           finbert    Delta_Price     RMSE           7.9943   7.9499   50 Wilcoxon       0.961848  0.498   ns
+LSTM                 LSTM_price           finbert    Delta_Price     RSE            1.4731   1.4615   50 Wilcoxon       0.878334  0.497   ns
+LSTM                 LSTM_price           finbert    Factor_Price    CORR           0.1697   0.1537   50 Wilcoxon       0.347207  0.568   ns
+LSTM                 LSTM_price           finbert    Factor_Price    MAE            0.0332   0.0324   50 Wilcoxon       0.024848  0.552    *
+LSTM                 LSTM_price           finbert    Factor_Price    MAPE           0.0334   0.0326   50 Wilcoxon       0.020121  0.547    *
+LSTM                 LSTM_price           finbert    Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.015743  0.528    *
+LSTM                 LSTM_price           finbert    Factor_Price    RMSE           0.0388   0.0381   50 Wilcoxon       0.024209  0.527    *
+LSTM                 LSTM_price           finbert    Factor_Price    RSE            2.1162   2.0703   50 Wilcoxon       0.012568  0.529    *
+LSTM                 LSTM_price           finbert    Float_Price     CORR           0.8762   0.9178   50 Wilcoxon       0.000000  0.315  ***
+LSTM                 LSTM_price           finbert    Float_Price     MAE           20.8939  12.0457   50 Wilcoxon       0.000000  0.818  ***
+LSTM                 LSTM_price           finbert    Float_Price     MAPE           0.0704   0.0380   50 Wilcoxon       0.000000  0.908  ***
+LSTM                 LSTM_price           finbert    Float_Price     MSLE           0.0078   0.0023   50 Wilcoxon       0.000000  0.888  ***
+LSTM                 LSTM_price           finbert    Float_Price     RMSE          23.6901  14.7577   50 Wilcoxon       0.000000  0.786  ***
+LSTM                 LSTM_price           finbert    Float_Price     RSE            0.9919   0.5769   50 Wilcoxon       0.000000  0.866  ***
+LSTM                 LSTM_price           lr         Binary_Price    AUC            0.5587   0.5453   50 Wilcoxon       0.295473  0.543   ns
+LSTM                 LSTM_price           lr         Binary_Price    Accuracy       0.5761   0.5694   50 Wilcoxon       0.309529  0.547   ns
+LSTM                 LSTM_price           lr         Binary_Price    F1-Score       0.5518   0.5414   50 Wilcoxon       0.546265  0.515   ns
+LSTM                 LSTM_price           lr         Binary_Price    Precision      0.5983   0.6009   50 Wilcoxon       0.578629  0.519   ns
+LSTM                 LSTM_price           lr         Binary_Price    Recall         0.5761   0.5694   50 Wilcoxon       0.309529  0.547   ns
+LSTM                 LSTM_price           lr         Delta_Price     CORR           0.0882   0.1438   50 Wilcoxon       0.000324  0.320  ***
+LSTM                 LSTM_price           lr         Delta_Price     MAE            6.0400   6.0629   50 Wilcoxon       0.393495  0.488   ns
+LSTM                 LSTM_price           lr         Delta_Price     MAPE           6.7013   6.7990   40 Wilcoxon       0.216296  0.487   ns
+LSTM                 LSTM_price           lr         Delta_Price     RMSE           7.9214   7.9499   50 Wilcoxon       0.372486  0.487   ns
+LSTM                 LSTM_price           lr         Delta_Price     RSE            1.4522   1.4615   50 Wilcoxon       0.091306  0.488   ns
+LSTM                 LSTM_price           lr         Factor_Price    CORR           0.1045   0.1537   50 Wilcoxon       0.000000  0.315  ***
+LSTM                 LSTM_price           lr         Factor_Price    MAE            0.0332   0.0324   50 Wilcoxon       0.089438  0.538   ns
+LSTM                 LSTM_price           lr         Factor_Price    MAPE           0.0334   0.0326   50 Wilcoxon       0.082268  0.538   ns
+LSTM                 LSTM_price           lr         Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.120810  0.526   ns
+LSTM                 LSTM_price           lr         Factor_Price    RMSE           0.0387   0.0381   50 Wilcoxon       0.111718  0.527   ns
+LSTM                 LSTM_price           lr         Factor_Price    RSE            2.1117   2.0703   50 Wilcoxon       0.116195  0.521   ns
+LSTM                 LSTM_price           lr         Float_Price     CORR           0.8871   0.9178   50 Wilcoxon       0.000000  0.277  ***
+LSTM                 LSTM_price           lr         Float_Price     MAE           14.4949  12.0457   50 Wilcoxon       0.000065  0.643  ***
+LSTM                 LSTM_price           lr         Float_Price     MAPE           0.0464   0.0380   50 Wilcoxon       0.000003  0.744  ***
+LSTM                 LSTM_price           lr         Float_Price     MSLE           0.0032   0.0023   50 Wilcoxon       0.000012  0.710  ***
+LSTM                 LSTM_price           lr         Float_Price     RMSE          17.1301  14.7577   50 Wilcoxon       0.000099  0.632  ***
+LSTM                 LSTM_price           lr         Float_Price     RSE            0.7006   0.5769   50 Wilcoxon       0.000006  0.698  ***
+LSTM                 LSTM_price           rf         Binary_Price    AUC            0.5493   0.5453   50 Wilcoxon       0.533571  0.491   ns
+LSTM                 LSTM_price           rf         Binary_Price    Accuracy       0.5666   0.5694   50 Wilcoxon       0.562212  0.484   ns
+LSTM                 LSTM_price           rf         Binary_Price    F1-Score       0.5392   0.5414   50 Wilcoxon       0.271691  0.445   ns
+LSTM                 LSTM_price           rf         Binary_Price    Precision      0.6032   0.6009   50 Wilcoxon       0.754023  0.500   ns
+LSTM                 LSTM_price           rf         Binary_Price    Recall         0.5666   0.5694   50 Wilcoxon       0.562212  0.484   ns
+LSTM                 LSTM_price           rf         Delta_Price     CORR           0.0582   0.1438   50 Wilcoxon       0.000000  0.206  ***
+LSTM                 LSTM_price           rf         Delta_Price     MAE            6.0888   6.0629   50 Wilcoxon       0.652772  0.510   ns
+LSTM                 LSTM_price           rf         Delta_Price     MAPE           6.7763   6.7990   40 Wilcoxon       0.920592  0.498   ns
+LSTM                 LSTM_price           rf         Delta_Price     RMSE           7.9703   7.9499   50 Wilcoxon       0.774053  0.505   ns
+LSTM                 LSTM_price           rf         Delta_Price     RSE            1.4630   1.4615   50 Wilcoxon       0.796131  0.507   ns
+LSTM                 LSTM_price           rf         Factor_Price    CORR           0.0701   0.1537   50 Wilcoxon       0.000000  0.224  ***
+LSTM                 LSTM_price           rf         Factor_Price    MAE            0.0335   0.0324   50 Wilcoxon       0.007609  0.563   **
+LSTM                 LSTM_price           rf         Factor_Price    MAPE           0.0337   0.0326   50 Wilcoxon       0.006941  0.558   **
+LSTM                 LSTM_price           rf         Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.007158  0.542   **
+LSTM                 LSTM_price           rf         Factor_Price    RMSE           0.0391   0.0381   50 Wilcoxon       0.006525  0.545   **
+LSTM                 LSTM_price           rf         Factor_Price    RSE            2.1355   2.0703   50 Wilcoxon       0.004459  0.537   **
+LSTM                 LSTM_price           rf         Float_Price     CORR           0.8847   0.9178   50 Wilcoxon       0.000000  0.300  ***
+LSTM                 LSTM_price           rf         Float_Price     MAE           13.6298  12.0457   50 Wilcoxon       0.004317  0.586   **
+LSTM                 LSTM_price           rf         Float_Price     MAPE           0.0431   0.0380   50 Wilcoxon       0.002198  0.656   **
+LSTM                 LSTM_price           rf         Float_Price     MSLE           0.0029   0.0023   50 Wilcoxon       0.001282  0.640   **
+LSTM                 LSTM_price           rf         Float_Price     RMSE          16.4403  14.7577   50 Wilcoxon       0.002049  0.587   **
+LSTM                 LSTM_price           rf         Float_Price     RSE            0.6561   0.5769   50 Wilcoxon       0.000573  0.638  ***
+LSTM                 LSTM_price           roberta    Binary_Price    AUC            0.5642   0.5453   50 Wilcoxon       0.099086  0.563   ns
+LSTM                 LSTM_price           roberta    Binary_Price    Accuracy       0.5822   0.5694   50 Wilcoxon       0.138379  0.587   ns
+LSTM                 LSTM_price           roberta    Binary_Price    F1-Score       0.5606   0.5414   50 Wilcoxon       0.276053  0.524   ns
+LSTM                 LSTM_price           roberta    Binary_Price    Precision      0.6103   0.6009   50 Wilcoxon       0.230664  0.543   ns
+LSTM                 LSTM_price           roberta    Binary_Price    Recall         0.5822   0.5694   50 Wilcoxon       0.138379  0.587   ns
+LSTM                 LSTM_price           roberta    Delta_Price     CORR           0.0736   0.1438   50 Wilcoxon       0.000000  0.189  ***
+LSTM                 LSTM_price           roberta    Delta_Price     MAE            6.2248   6.0629   50 Wilcoxon       0.000672  0.545  ***
+LSTM                 LSTM_price           roberta    Delta_Price     MAPE           7.0408   6.7990   40 Wilcoxon       0.010197  0.536    *
+LSTM                 LSTM_price           roberta    Delta_Price     RMSE           8.0954   7.9499   50 Wilcoxon       0.001485  0.539   **
+LSTM                 LSTM_price           roberta    Delta_Price     RSE            1.4923   1.4615   50 Wilcoxon       0.000054  0.538  ***
+LSTM                 LSTM_price           roberta    Factor_Price    CORR           0.0959   0.1537   50 Wilcoxon       0.000000  0.256  ***
+LSTM                 LSTM_price           roberta    Factor_Price    MAE            0.0343   0.0324   50 Wilcoxon       0.000001  0.598  ***
+LSTM                 LSTM_price           roberta    Factor_Price    MAPE           0.0345   0.0326   50 Wilcoxon       0.000001  0.592  ***
+LSTM                 LSTM_price           roberta    Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.000000  0.568  ***
+LSTM                 LSTM_price           roberta    Factor_Price    RMSE           0.0399   0.0381   50 Wilcoxon       0.000001  0.570  ***
+LSTM                 LSTM_price           roberta    Factor_Price    RSE            2.1799   2.0703   50 Wilcoxon       0.000000  0.559  ***
+LSTM                 LSTM_price           roberta    Float_Price     CORR           0.8788   0.9178   50 Wilcoxon       0.000000  0.308  ***
+LSTM                 LSTM_price           roberta    Float_Price     MAE           14.8600  12.0457   50 Wilcoxon       0.004178  0.588   **
+LSTM                 LSTM_price           roberta    Float_Price     MAPE           0.0463   0.0380   50 Wilcoxon       0.001843  0.676   **
+LSTM                 LSTM_price           roberta    Float_Price     MSLE           0.0034   0.0023   50 Wilcoxon       0.000950  0.686  ***
+LSTM                 LSTM_price           roberta    Float_Price     RMSE          17.8672  14.7577   50 Wilcoxon       0.002996  0.588   **
+LSTM                 LSTM_price           roberta    Float_Price     RSE            0.6867   0.5769   50 Wilcoxon       0.005072  0.699   **
+LSTM                 LSTM_price           svm        Binary_Price    AUC            0.5530   0.5453   50 Wilcoxon       0.552667  0.513   ns
+LSTM                 LSTM_price           svm        Binary_Price    Accuracy       0.5720   0.5694   50 Wilcoxon       0.689083  0.513   ns
+LSTM                 LSTM_price           svm        Binary_Price    F1-Score       0.5541   0.5414   50 Wilcoxon       0.539900  0.507   ns
+LSTM                 LSTM_price           svm        Binary_Price    Precision      0.5955   0.6009   50 Wilcoxon       0.618594  0.481   ns
+LSTM                 LSTM_price           svm        Binary_Price    Recall         0.5720   0.5694   50 Wilcoxon       0.689083  0.513   ns
+LSTM                 LSTM_price           svm        Delta_Price     CORR           0.0493   0.1438   50 Wilcoxon       0.000000  0.128  ***
+LSTM                 LSTM_price           svm        Delta_Price     MAE            6.0972   6.0629   50 Wilcoxon       0.605141  0.516   ns
+LSTM                 LSTM_price           svm        Delta_Price     MAPE           6.7960   6.7990   40 Wilcoxon       0.994698  0.502   ns
+LSTM                 LSTM_price           svm        Delta_Price     RMSE           7.9752   7.9499   50 Wilcoxon       0.716093  0.512   ns
+LSTM                 LSTM_price           svm        Delta_Price     RSE            1.4642   1.4615   50 Wilcoxon       0.788753  0.514   ns
+LSTM                 LSTM_price           svm        Factor_Price    CORR           0.0560   0.1537   50 Wilcoxon       0.000000  0.100  ***
+LSTM                 LSTM_price           svm        Factor_Price    MAE            0.0330   0.0324   50 Wilcoxon       0.058035  0.534   ns
+LSTM                 LSTM_price           svm        Factor_Price    MAPE           0.0332   0.0326   50 Wilcoxon       0.056739  0.535   ns
+LSTM                 LSTM_price           svm        Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.059356  0.525   ns
+LSTM                 LSTM_price           svm        Factor_Price    RMSE           0.0386   0.0381   50 Wilcoxon       0.051786  0.526   ns
+LSTM                 LSTM_price           svm        Factor_Price    RSE            2.1033   2.0703   50 Wilcoxon       0.038082  0.523    *
+LSTM                 LSTM_price           svm        Float_Price     CORR           0.8835   0.9178   50 Wilcoxon       0.000000  0.300  ***
+LSTM                 LSTM_price           svm        Float_Price     MAE           14.2921  12.0457   50 Wilcoxon       0.000035  0.626  ***
+LSTM                 LSTM_price           svm        Float_Price     MAPE           0.0449   0.0380   50 Wilcoxon       0.000005  0.701  ***
+LSTM                 LSTM_price           svm        Float_Price     MSLE           0.0031   0.0023   50 Wilcoxon       0.000012  0.685  ***
+LSTM                 LSTM_price           svm        Float_Price     RMSE          17.1107  14.7577   50 Wilcoxon       0.000035  0.616  ***
+LSTM                 LSTM_price           svm        Float_Price     RSE            0.6817   0.5769   50 Wilcoxon       0.000008  0.683  ***
+LSTM_wo_count_sum    LSTM_price           deberta    Binary_Price    AUC            0.5450   0.5453   50 Wilcoxon       1.000000  0.542   ns
+LSTM_wo_count_sum    LSTM_price           deberta    Binary_Price    Accuracy       0.5749   0.5694   50 Wilcoxon       0.547829  0.542   ns
+LSTM_wo_count_sum    LSTM_price           deberta    Binary_Price    F1-Score       0.5384   0.5414   50 Wilcoxon       0.923781  0.510   ns
+LSTM_wo_count_sum    LSTM_price           deberta    Binary_Price    Precision      0.6027   0.6009   50 Wilcoxon       0.552667  0.543   ns
+LSTM_wo_count_sum    LSTM_price           deberta    Binary_Price    Recall         0.5749   0.5694   50 Wilcoxon       0.547829  0.542   ns
+LSTM_wo_count_sum    LSTM_price           deberta    Delta_Price     CORR           0.0932   0.1438   50 Wilcoxon       0.000056  0.238  ***
+LSTM_wo_count_sum    LSTM_price           deberta    Delta_Price     MAE            6.0778   6.0629   50 Wilcoxon       0.680645  0.497   ns
+LSTM_wo_count_sum    LSTM_price           deberta    Delta_Price     MAPE           6.7962   6.7990   40 Wilcoxon       0.459814  0.487   ns
+LSTM_wo_count_sum    LSTM_price           deberta    Delta_Price     RMSE           7.9525   7.9499   50 Wilcoxon       0.342283  0.495   ns
+LSTM_wo_count_sum    LSTM_price           deberta    Delta_Price     RSE            1.4624   1.4615   50 Wilcoxon       0.377673  0.496   ns
+LSTM_wo_count_sum    LSTM_price           deberta    Factor_Price    CORR           0.1056   0.1537   50 Wilcoxon       0.000054  0.224  ***
+LSTM_wo_count_sum    LSTM_price           deberta    Factor_Price    MAE            0.0326   0.0324   50 Wilcoxon       0.398855  0.512   ns
+LSTM_wo_count_sum    LSTM_price           deberta    Factor_Price    MAPE           0.0328   0.0326   50 Wilcoxon       0.388178  0.513   ns
+LSTM_wo_count_sum    LSTM_price           deberta    Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.372486  0.504   ns
+LSTM_wo_count_sum    LSTM_price           deberta    Factor_Price    RMSE           0.0382   0.0381   50 Wilcoxon       0.449007  0.505   ns
+LSTM_wo_count_sum    LSTM_price           deberta    Factor_Price    RSE            2.0812   2.0703   50 Wilcoxon       0.273727  0.507   ns
+LSTM_wo_count_sum    LSTM_price           deberta    Float_Price     CORR           0.8924   0.9178   50 Wilcoxon       0.000000  0.400  ***
+LSTM_wo_count_sum    LSTM_price           deberta    Float_Price     MAE           11.8021  12.0457   50 Wilcoxon       0.752153  0.494   ns
+LSTM_wo_count_sum    LSTM_price           deberta    Float_Price     MAPE           0.0377   0.0380   50 Wilcoxon       0.694746  0.504   ns
+LSTM_wo_count_sum    LSTM_price           deberta    Float_Price     MSLE           0.0023   0.0023   50 Wilcoxon       0.490326  0.499   ns
+LSTM_wo_count_sum    LSTM_price           deberta    Float_Price     RMSE          14.4694  14.7577   50 Wilcoxon       0.969474  0.488   ns
+LSTM_wo_count_sum    LSTM_price           deberta    Float_Price     RSE            0.5680   0.5769   50 Wilcoxon       0.885886  0.493   ns
+LSTM_wo_count_sum    LSTM_price           finbert    Binary_Price    AUC            0.5160   0.5453   50 Wilcoxon       0.017575  0.368    *
+LSTM_wo_count_sum    LSTM_price           finbert    Binary_Price    Accuracy       0.5446   0.5694   50 Wilcoxon       0.025789  0.388    *
+LSTM_wo_count_sum    LSTM_price           finbert    Binary_Price    F1-Score       0.5017   0.5414   50 Wilcoxon       0.028257  0.350    *
+LSTM_wo_count_sum    LSTM_price           finbert    Binary_Price    Precision      0.5854   0.6009   50 Wilcoxon       0.181255  0.425   ns
+LSTM_wo_count_sum    LSTM_price           finbert    Binary_Price    Recall         0.5446   0.5694   50 Wilcoxon       0.025789  0.388    *
+LSTM_wo_count_sum    LSTM_price           finbert    Delta_Price     CORR           0.1163   0.1438   50 Wilcoxon       0.019067  0.358    *
+LSTM_wo_count_sum    LSTM_price           finbert    Delta_Price     MAE            5.9786   6.0629   50 Wilcoxon       0.269510  0.468   ns
+LSTM_wo_count_sum    LSTM_price           finbert    Delta_Price     MAPE           6.6808   6.7990   40 Wilcoxon       0.313807  0.486   ns
+LSTM_wo_count_sum    LSTM_price           finbert    Delta_Price     RMSE           7.8610   7.9499   50 Wilcoxon       0.181255  0.491   ns
+LSTM_wo_count_sum    LSTM_price           finbert    Delta_Price     RSE            1.4504   1.4615   50 Wilcoxon       0.323028  0.490   ns
+LSTM_wo_count_sum    LSTM_price           finbert    Factor_Price    CORR           0.1383   0.1537   50 Wilcoxon       0.095133  0.395   ns
+LSTM_wo_count_sum    LSTM_price           finbert    Factor_Price    MAE            0.0321   0.0324   50 Wilcoxon       0.752153  0.481   ns
+LSTM_wo_count_sum    LSTM_price           finbert    Factor_Price    MAPE           0.0323   0.0326   50 Wilcoxon       0.766733  0.480   ns
+LSTM_wo_count_sum    LSTM_price           finbert    Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.781393  0.488   ns
+LSTM_wo_count_sum    LSTM_price           finbert    Factor_Price    RMSE           0.0378   0.0381   50 Wilcoxon       0.716093  0.486   ns
+LSTM_wo_count_sum    LSTM_price           finbert    Factor_Price    RSE            2.0667   2.0703   50 Wilcoxon       0.992367  0.494   ns
+LSTM_wo_count_sum    LSTM_price           finbert    Float_Price     CORR           0.9042   0.9178   50 Wilcoxon       0.000000  0.425  ***
+LSTM_wo_count_sum    LSTM_price           finbert    Float_Price     MAE           15.3251  12.0457   50 Wilcoxon       0.000001  0.700  ***
+LSTM_wo_count_sum    LSTM_price           finbert    Float_Price     MAPE           0.0513   0.0380   50 Wilcoxon       0.000000  0.740  ***
+LSTM_wo_count_sum    LSTM_price           finbert    Float_Price     MSLE           0.0042   0.0023   50 Wilcoxon       0.000000  0.702  ***
+LSTM_wo_count_sum    LSTM_price           finbert    Float_Price     RMSE          17.9789  14.7577   50 Wilcoxon       0.000001  0.672  ***
+LSTM_wo_count_sum    LSTM_price           finbert    Float_Price     RSE            0.7408   0.5769   50 Wilcoxon       0.000000  0.755  ***
+LSTM_wo_count_sum    LSTM_price           lr         Binary_Price    AUC            0.5198   0.5453   50 Wilcoxon       0.017575  0.374    *
+LSTM_wo_count_sum    LSTM_price           lr         Binary_Price    Accuracy       0.5594   0.5694   50 Wilcoxon       0.136667  0.444   ns
+LSTM_wo_count_sum    LSTM_price           lr         Binary_Price    F1-Score       0.5275   0.5414   50 Wilcoxon       0.151026  0.422   ns
+LSTM_wo_count_sum    LSTM_price           lr         Binary_Price    Precision      0.5735   0.6009   50 Wilcoxon       0.038282  0.411    *
+LSTM_wo_count_sum    LSTM_price           lr         Binary_Price    Recall         0.5594   0.5694   50 Wilcoxon       0.136667  0.444   ns
+LSTM_wo_count_sum    LSTM_price           lr         Delta_Price     CORR           0.0731   0.1438   50 Wilcoxon       0.000005  0.250  ***
+LSTM_wo_count_sum    LSTM_price           lr         Delta_Price     MAE            6.0960   6.0629   50 Wilcoxon       0.539900  0.508   ns
+LSTM_wo_count_sum    LSTM_price           lr         Delta_Price     MAPE           6.8372   6.7990   40 Wilcoxon       0.826382  0.506   ns
+LSTM_wo_count_sum    LSTM_price           lr         Delta_Price     RMSE           7.9634   7.9499   50 Wilcoxon       0.716093  0.506   ns
+LSTM_wo_count_sum    LSTM_price           lr         Delta_Price     RSE            1.4671   1.4615   50 Wilcoxon       0.701837  0.505   ns
+LSTM_wo_count_sum    LSTM_price           lr         Factor_Price    CORR           0.0889   0.1537   50 Wilcoxon       0.000000  0.260  ***
+LSTM_wo_count_sum    LSTM_price           lr         Factor_Price    MAE            0.0338   0.0324   50 Wilcoxon       0.000509  0.573  ***
+LSTM_wo_count_sum    LSTM_price           lr         Factor_Price    MAPE           0.0340   0.0326   50 Wilcoxon       0.000509  0.571  ***
+LSTM_wo_count_sum    LSTM_price           lr         Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.000311  0.546  ***
+LSTM_wo_count_sum    LSTM_price           lr         Factor_Price    RMSE           0.0392   0.0381   50 Wilcoxon       0.001147  0.546   **
+LSTM_wo_count_sum    LSTM_price           lr         Factor_Price    RSE            2.1458   2.0703   50 Wilcoxon       0.000221  0.540  ***
+LSTM_wo_count_sum    LSTM_price           lr         Float_Price     CORR           0.9023   0.9178   50 Wilcoxon       0.000000  0.393  ***
+LSTM_wo_count_sum    LSTM_price           lr         Float_Price     MAE           11.9287  12.0457   50 Wilcoxon       0.931384  0.504   ns
+LSTM_wo_count_sum    LSTM_price           lr         Float_Price     MAPE           0.0384   0.0380   50 Wilcoxon       0.701837  0.501   ns
+LSTM_wo_count_sum    LSTM_price           lr         Float_Price     MSLE           0.0025   0.0023   50 Wilcoxon       0.352175  0.509   ns
+LSTM_wo_count_sum    LSTM_price           lr         Float_Price     RMSE          14.7424  14.7577   50 Wilcoxon       0.744896  0.508   ns
+LSTM_wo_count_sum    LSTM_price           lr         Float_Price     RSE            0.5832   0.5769   50 Wilcoxon       0.716093  0.509   ns
+LSTM_wo_count_sum    LSTM_price           rf         Binary_Price    AUC            0.5290   0.5453   50 Wilcoxon       0.177704  0.435   ns
+LSTM_wo_count_sum    LSTM_price           rf         Binary_Price    Accuracy       0.5606   0.5694   50 Wilcoxon       0.340789  0.461   ns
+LSTM_wo_count_sum    LSTM_price           rf         Binary_Price    F1-Score       0.5208   0.5414   50 Wilcoxon       0.237353  0.434   ns
+LSTM_wo_count_sum    LSTM_price           rf         Binary_Price    Precision      0.5939   0.6009   50 Wilcoxon       0.961848  0.483   ns
+LSTM_wo_count_sum    LSTM_price           rf         Binary_Price    Recall         0.5606   0.5694   50 Wilcoxon       0.340789  0.461   ns
+LSTM_wo_count_sum    LSTM_price           rf         Delta_Price     CORR           0.0485   0.1438   50 Wilcoxon       0.000000  0.151  ***
+LSTM_wo_count_sum    LSTM_price           rf         Delta_Price     MAE            6.1642   6.0629   50 Wilcoxon       0.041932  0.532    *
+LSTM_wo_count_sum    LSTM_price           rf         Delta_Price     MAPE           6.9961   6.7990   40 Wilcoxon       0.089209  0.531   ns
+LSTM_wo_count_sum    LSTM_price           rf         Delta_Price     RMSE           8.0252   7.9499   50 Wilcoxon       0.116195  0.522   ns
+LSTM_wo_count_sum    LSTM_price           rf         Delta_Price     RSE            1.4825   1.4615   50 Wilcoxon       0.039016  0.522    *
+LSTM_wo_count_sum    LSTM_price           rf         Factor_Price    CORR           0.0625   0.1537   50 Wilcoxon       0.000000  0.161  ***
+LSTM_wo_count_sum    LSTM_price           rf         Factor_Price    MAE            0.0331   0.0324   50 Wilcoxon       0.004317  0.541   **
+LSTM_wo_count_sum    LSTM_price           rf         Factor_Price    MAPE           0.0333   0.0326   50 Wilcoxon       0.004178  0.538   **
+LSTM_wo_count_sum    LSTM_price           rf         Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.003786  0.526   **
+LSTM_wo_count_sum    LSTM_price           rf         Factor_Price    RMSE           0.0387   0.0381   50 Wilcoxon       0.004606  0.526   **
+LSTM_wo_count_sum    LSTM_price           rf         Factor_Price    RSE            2.1106   2.0703   50 Wilcoxon       0.001485  0.524   **
+LSTM_wo_count_sum    LSTM_price           rf         Float_Price     CORR           0.9057   0.9178   50 Wilcoxon       0.000000  0.412  ***
+LSTM_wo_count_sum    LSTM_price           rf         Float_Price     MAE           12.4438  12.0457   50 Wilcoxon       0.273727  0.534   ns
+LSTM_wo_count_sum    LSTM_price           rf         Float_Price     MAPE           0.0397   0.0380   50 Wilcoxon       0.162932  0.546   ns
+LSTM_wo_count_sum    LSTM_price           rf         Float_Price     MSLE           0.0025   0.0023   50 Wilcoxon       0.138073  0.540   ns
+LSTM_wo_count_sum    LSTM_price           rf         Float_Price     RMSE          15.1143  14.7577   50 Wilcoxon       0.261209  0.523   ns
+LSTM_wo_count_sum    LSTM_price           rf         Float_Price     RSE            0.5926   0.5769   50 Wilcoxon       0.277988  0.539   ns
+LSTM_wo_count_sum    LSTM_price           roberta    Binary_Price    AUC            0.5265   0.5453   50 Wilcoxon       0.062071  0.396   ns
+LSTM_wo_count_sum    LSTM_price           roberta    Binary_Price    Accuracy       0.5496   0.5694   50 Wilcoxon       0.031253  0.398    *
+LSTM_wo_count_sum    LSTM_price           roberta    Binary_Price    F1-Score       0.5133   0.5414   50 Wilcoxon       0.072377  0.397   ns
+LSTM_wo_count_sum    LSTM_price           roberta    Binary_Price    Precision      0.5924   0.6009   50 Wilcoxon       0.347207  0.462   ns
+LSTM_wo_count_sum    LSTM_price           roberta    Binary_Price    Recall         0.5496   0.5694   50 Wilcoxon       0.031257  0.398    *
+LSTM_wo_count_sum    LSTM_price           roberta    Delta_Price     CORR           0.1393   0.1438   50 Wilcoxon       0.286642  0.439   ns
+LSTM_wo_count_sum    LSTM_price           roberta    Delta_Price     MAE            6.1762   6.0629   50 Wilcoxon       0.030486  0.537    *
+LSTM_wo_count_sum    LSTM_price           roberta    Delta_Price     MAPE           6.9969   6.7990   40 Wilcoxon       0.074727  0.532   ns
+LSTM_wo_count_sum    LSTM_price           roberta    Delta_Price     RMSE           8.0470   7.9499   50 Wilcoxon       0.040940  0.528    *
+LSTM_wo_count_sum    LSTM_price           roberta    Delta_Price     RSE            1.4810   1.4615   50 Wilcoxon       0.024848  0.530    *
+LSTM_wo_count_sum    LSTM_price           roberta    Factor_Price    CORR           0.1573   0.1537   50 Wilcoxon       0.701837  0.456   ns
+LSTM_wo_count_sum    LSTM_price           roberta    Factor_Price    MAE            0.0332   0.0324   50 Wilcoxon       0.002996  0.550   **
+LSTM_wo_count_sum    LSTM_price           roberta    Factor_Price    MAPE           0.0334   0.0326   50 Wilcoxon       0.002614  0.547   **
+LSTM_wo_count_sum    LSTM_price           roberta    Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.000987  0.531  ***
+LSTM_wo_count_sum    LSTM_price           roberta    Factor_Price    RMSE           0.0388   0.0381   50 Wilcoxon       0.002198  0.534   **
+LSTM_wo_count_sum    LSTM_price           roberta    Factor_Price    RSE            2.1146   2.0703   50 Wilcoxon       0.000726  0.530  ***
+LSTM_wo_count_sum    LSTM_price           roberta    Float_Price     CORR           0.9067   0.9178   50 Wilcoxon       0.000000  0.425  ***
+LSTM_wo_count_sum    LSTM_price           roberta    Float_Price     MAE           11.5947  12.0457   50 Wilcoxon       0.327775  0.477   ns
+LSTM_wo_count_sum    LSTM_price           roberta    Float_Price     MAPE           0.0372   0.0380   50 Wilcoxon       0.443267  0.462   ns
+LSTM_wo_count_sum    LSTM_price           roberta    Float_Price     MSLE           0.0024   0.0023   50 Wilcoxon       0.723259  0.466   ns
+LSTM_wo_count_sum    LSTM_price           roberta    Float_Price     RMSE          14.3352  14.7577   50 Wilcoxon       0.426296  0.476   ns
+LSTM_wo_count_sum    LSTM_price           roberta    Float_Price     RSE            0.5425   0.5769   50 Wilcoxon       0.157140  0.468   ns
+LSTM_wo_count_sum    LSTM_price           svm        Binary_Price    AUC            0.5547   0.5453   50 Wilcoxon       0.443267  0.524   ns
+LSTM_wo_count_sum    LSTM_price           svm        Binary_Price    Accuracy       0.5714   0.5694   50 Wilcoxon       0.817428  0.510   ns
+LSTM_wo_count_sum    LSTM_price           svm        Binary_Price    F1-Score       0.5486   0.5414   50 Wilcoxon       0.992367  0.473   ns
+LSTM_wo_count_sum    LSTM_price           svm        Binary_Price    Precision      0.6075   0.6009   50 Wilcoxon       0.332567  0.560   ns
+LSTM_wo_count_sum    LSTM_price           svm        Binary_Price    Recall         0.5714   0.5694   50 Wilcoxon       0.817428  0.510   ns
+LSTM_wo_count_sum    LSTM_price           svm        Delta_Price     CORR           0.0284   0.1438   50 Wilcoxon       0.000000  0.061  ***
+LSTM_wo_count_sum    LSTM_price           svm        Delta_Price     MAE            6.1585   6.0629   50 Wilcoxon       0.048310  0.534    *
+LSTM_wo_count_sum    LSTM_price           svm        Delta_Price     MAPE           6.9796   6.7990   40 Wilcoxon       0.072506  0.534   ns
+LSTM_wo_count_sum    LSTM_price           svm        Delta_Price     RMSE           8.0217   7.9499   50 Wilcoxon       0.132961  0.523   ns
+LSTM_wo_count_sum    LSTM_price           svm        Delta_Price     RSE            1.4797   1.4615   50 Wilcoxon       0.062071  0.523   ns
+LSTM_wo_count_sum    LSTM_price           svm        Factor_Price    CORR           0.0421   0.1537   50 Wilcoxon       0.000000  0.026  ***
+LSTM_wo_count_sum    LSTM_price           svm        Factor_Price    MAE            0.0330   0.0324   50 Wilcoxon       0.024209  0.538    *
+LSTM_wo_count_sum    LSTM_price           svm        Factor_Price    MAPE           0.0332   0.0326   50 Wilcoxon       0.022975  0.536    *
+LSTM_wo_count_sum    LSTM_price           svm        Factor_Price    MSLE           0.0004   0.0004   50 Wilcoxon       0.013687  0.524    *
+LSTM_wo_count_sum    LSTM_price           svm        Factor_Price    RMSE           0.0386   0.0381   50 Wilcoxon       0.022378  0.526    *
+LSTM_wo_count_sum    LSTM_price           svm        Factor_Price    RSE            2.1038   2.0703   50 Wilcoxon       0.009675  0.522   **
+LSTM_wo_count_sum    LSTM_price           svm        Float_Price     CORR           0.9026   0.9178   50 Wilcoxon       0.000000  0.395  ***
+LSTM_wo_count_sum    LSTM_price           svm        Float_Price     MAE           11.6472  12.0457   50 Wilcoxon       0.466473  0.482   ns
+LSTM_wo_count_sum    LSTM_price           svm        Float_Price     MAPE           0.0373   0.0380   50 Wilcoxon       0.723259  0.474   ns
+LSTM_wo_count_sum    LSTM_price           svm        Float_Price     MSLE           0.0023   0.0023   50 Wilcoxon       0.961848  0.486   ns
+LSTM_wo_count_sum    LSTM_price           svm        Float_Price     RMSE          14.4363  14.7577   50 Wilcoxon       0.585207  0.484   ns
+LSTM_wo_count_sum    LSTM_price           svm        Float_Price     RSE            0.5626   0.5769   50 Wilcoxon       0.559105  0.483   ns
+
+SIGNIFICANCE SUMMARY BY VARIANT PAIR:
+------------------------------------------------------------
+  LSTM vs LSTM_wo_count_sum: 66/132 significant comparisons
+  LSTM vs LSTM_wo_count: 51/132 significant comparisons
+  LSTM vs LSTM_wo_sum: 47/132 significant comparisons
+  LSTM vs LSTM_wo_majority: 42/132 significant comparisons
+  LSTM vs LSTM_price: 70/132 significant comparisons
+  LSTM_wo_count_sum vs LSTM_price: 54/132 significant comparisons

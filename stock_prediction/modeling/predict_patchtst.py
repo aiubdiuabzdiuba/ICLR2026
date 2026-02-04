@@ -294,7 +294,7 @@ def main(
     )
     
     # Save results
-    output_dir = REPORTS_DIR / "output" / "PatchTST" / f"{seed}"
+    output_dir = REPORTS_DIR / "output" / "PatchTST_wo_sentiment" / f"{seed}"
     output_dir.mkdir(parents=True, exist_ok=True)
     
     # Save metrics to text file

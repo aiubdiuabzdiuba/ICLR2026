@@ -1,0 +1,13 @@
+{
+    "initial_investment": 1000.0,
+    "final_balance": 1037.976079106221,
+    "total_profit": 37.97607910622105,
+    "profit_percentage": 3.797607910622114,
+    "buy_count": 5,
+    "sell_count": 4,
+    "max_drawdown": 3.0562827083352784,
+    "annual_return": 0.016478164894430103,
+    "annual_volatility": 0.05769861502376962,
+    "sharpe_ratio": -0.06103846867241157,
+    "calmar_ratio": 0.5391570894109324
+}
